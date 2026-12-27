@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cómo jugar Wingspan</title>
+<meta name="claude:search" content="Guía desglosada en español del juego de mesa Wingspan (juego base), con menú por temas y buscador de dudas. Explica componentes, preparación, cartas, las cuatro acciones, poderes, habilidades caso por caso, rondas, bonificaciones y puntos. Trae tablero de objetivos de ronda para jugar sin el de cartón, las 16 losetas explicadas, tablero de práctica, ronda de ejemplo, preguntas frecuentes y calculadora. Verde bosque, amarillo pradera y azul humedal. Reglas, tutorial, manual.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Overlock:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1c17);--ink:light-dark(#14241d,#eef4ee);--soft:light-dark(#4a5c53,#b4c6bb);--line:light-dark(#cbd8cf,#345046);--f:#17402f;--g:#f2b632;--w:#1b6592;--a:light-dark(#c23b17,#ff9270);--tip:light-dark(#fff0c9,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Cabin,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overlock,Cabin,sans-serif;font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}h3{font-size:23px;margin-bottom:7px}
+p{margin:0 0 12px;max-width:66ch}ul,ol{margin:0 0 12px;padding-left:1.25em}li{margin-bottom:7px;max-width:64ch}
+a{color:inherit}button,input{font:inherit}button{min-height:44px;cursor:pointer;border:0;border-radius:8px;padding:6px 14px;font-weight:700}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.b{margin-top:30px}.lead{font-size:20px;color:var(--soft)}
+.tip{background:var(--tip);border-radius:10px;padding:14px 18px;margin-top:20px}.tip p:last-child{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--f);color:#fff;display:flex;gap:12px;align-items:center;padding:10px max(16px,2vw)}
+.bar h1{font-size:23px;flex:1;white-space:nowrap}.bar input{width:min(340px,100%);height:44px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#14241d;font-size:16px}
+#mb{background:var(--g);color:#2b1f00}
+.wrap{display:grid;grid-template-columns:262px minmax(0,1fr)}
+nav{background:var(--f);color:#fff;padding:10px 12px 40px}nav>div{position:sticky;top:74px;max-height:calc(100vh - 84px);overflow-y:auto}
+nav b{display:block;font-size:14px;color:#a9cdb9;padding:14px 12px 4px}
+nav a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;line-height:1.3}nav a:hover{background:#24573f}nav a[aria-current]{background:var(--g);color:#2b1f00;font-weight:700}
+main{padding:clamp(24px,4vw,50px) clamp(16px,4vw,56px) 60px;min-height:90vh}main>*{max-width:940px}
+nav .sub{border:0;margin-left:12px}nav .sub summary{font-size:16px;font-weight:600;padding:9px 12px;min-height:44px;border-radius:7px}nav .sub summary:hover{background:#24573f}nav .sub a{margin-left:16px;font-size:16px}
+@media(min-width:900px){#mb{display:none}}
+@media(max-width:899px){.wrap{display:block}nav{display:none;position:fixed;inset:64px 0 0;z-index:4;overflow-y:auto}nav.open{display:block}nav>div{position:static;max-height:none}nav a{padding:12px}}
+@media(max-width:560px){.bar{flex-wrap:wrap}.bar input{width:100%;order:3}nav{inset:118px 0 0}html{scroll-padding-top:134px}}
+</style>
+<div class="bar"><h1>Cómo jugar Wingspan</h1><button id="mb" aria-expanded="false" aria-controls="nav">Menú</button><input id="q" type="search" placeholder="Busca tu duda: huevos, comedero…" aria-label="Buscar en la guía"></div>
+<div class="wrap">
+<nav id="nav" aria-label="Temas"><div>
+<b>Empieza aquí</b><a href="#inicio">Lo esencial</a><a href="#componentes">Qué trae la caja</a><a href="#preparacion">Preparar la partida</a><a href="#carta">Leer una carta de ave</a>
+<b>Tu turno</b><a href="#turno">Cómo funciona un turno</a><a href="#jugar">Jugar un ave</a><a href="#comida">Obtener comida</a><a href="#huevos">Poner huevos</a><a href="#robar">Robar cartas</a><a href="#poderes">Poderes de las aves</a>
+<details class="sub" id="sub"><summary>Habilidades explicadas</summary><a href="#hab-todos">Todos obtienen un dado</a><a href="#hab-comedero">Si el comedero se vacía</a><a href="#hab-otras">Otras habilidades</a></details>
+<b>Rondas y puntos</b><a href="#tablero">Tablero de objetivos</a><a href="#losetas">Las 16 losetas</a><a href="#rondas">Rondas y objetivos</a><a href="#bonificacion">Cartas de bonificación</a><a href="#puntos">Puntuación final</a>
+<b>Aclara y practica</b><a href="#ejemplo">Una ronda de ejemplo</a><a href="#dudas">Preguntas frecuentes</a><a href="#consejos">Consejos y errores</a><a href="#glosario">Glosario</a>
+</div></nav>
+<main id="main" tabindex="-1" style="outline:0">
+<div id="res" hidden aria-live="polite"></div>
+
+<style>
+.ans{background:var(--g);color:#2b1f00;border-radius:14px;padding:22px 24px;margin:20px 0 26px}.ans p:last-child{margin:0}
+.mat{border-radius:14px;overflow:hidden;margin-top:14px}
+.row{padding:12px 12px 14px}.r0{background:#2a6649;color:#fff}.r1{background:#f2b632;color:#2b1f00}.r2{background:#1b6592;color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:9px}.top b{font:900 21px/1.1 Overlock,Cabin,sans-serif;flex:1 1 170px}
+.top button{background:#fff;color:#14241d;font-size:15px}.top .use{background:#14241d;color:#fff}.top button:disabled{opacity:.45;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.s{height:76px;border-radius:7px;border:1px dashed currentColor;display:grid;place-content:center;justify-items:center;text-align:center;line-height:1.1;font-size:13px}
+.s strong{font:900 25px/1 Overlock,Cabin,sans-serif}.s.now{background:#fff;color:#14241d;border:3px solid #c23b17}
+.s.bird{background:#fffdf4;color:#14241d;border:0}.s.bird svg{width:min(44px,90%);height:auto}.s.on{background:#e0905a}
+#msg{border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;min-height:80px}
+.six{border-radius:12px;padding:14px;margin:12px 0 16px}.six .s{height:88px}.six .s small{font-size:13px;margin-bottom:4px}
+</style>
+<section id="inicio"><h2>Lo esencial</h2><p class="lead">Diriges una reserva de aves. En 4 rondas atraes aves, juntas comida, pones huevos y robas cartas. Gana quien tenga más puntos.</p>
+<div class="ans b"><h3>¿Necesito un ave en la fila para usarla?</h3><p><b>No.</b> Puedes usar cualquier fila aunque esté vacía: el bosque te da 1 comida, la pradera 2 huevos y el humedal 1 carta. Las aves sirven para ganar <b>más</b> y para sumar sus poderes.</p><p>Solo cuida los huevos: se ponen sobre aves, así que necesitas al menos una, en cualquier fila, para aprovecharlos.</p></div>
+<div class="b tip"><h3>¿Ya están jugando?</h3><p>Abre el <a href="#tablero"><b>tablero de objetivos</b></a> para marcar las 4 rondas sin gastar el de cartón, o consulta <a href="#losetas"><b>qué cuenta cada loseta</b></a>.</p></div>
+<div class="b"><h3>Compruébalo en este tablero</h3><p>Agrega o quita aves y pulsa «Usar fila». El recuadro rojo es donde va tu cubo; «+1» indica un cambio opcional.</p><div class="mat" id="mat"></div><div id="msg" aria-live="polite"></div></div>
+<div class="b"><h3>El ciclo del juego</h3><ol><li>Consigues <b>comida</b> y <b>cartas</b>.</li><li>Gastas comida (y luego también huevos) para <b>jugar aves</b>.</li><li>Cada ave mejora su fila, así que tus siguientes acciones rinden más.</li><li>Al final, casi todo lo que hay en tu tablero vale puntos.</li></ol></div>
+<div class="b"><h3>Datos rápidos</h3><ul><li>De 1 a 5 jugadores.</li><li>4 rondas, con 8, 7, 6 y 5 turnos: 26 turnos por persona.</li><li>En cada turno haces 1 de 4 acciones.</li><li>Máximo 5 aves por fila, 15 en total.</li></ul></div></section>
+
+<style>table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft)}.num td+td,.num th+th{text-align:center}.num td+td{font-weight:700;font-size:20px}</style>
+<section id="componentes"><h2>Qué trae la caja</h2><p class="lead">Son las piezas del juego base.</p><div class="b"><h3>Piezas y para qué sirven</h3>
+<table><thead><tr><th>Pieza</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td><b>170 cartas de ave</b></td><td>Las juegas en tu tablero. Son el centro del juego.</td></tr>
+<tr><td><b>26 cartas de bonificación</b></td><td>Metas personales que dan puntos al final.</td></tr>
+<tr><td><b>5 tableros de jugador</b></td><td>Uno por persona, con tres filas: bosque, pradera y humedal.</td></tr>
+<tr><td><b>40 cubos de acción</b></td><td>8 por color. Cada cubo es un turno.</td></tr>
+<tr><td><b>103 fichas de comida</b></td><td>Pagan el costo de las aves.</td></tr>
+<tr><td><b>75 huevos</b></td><td>Pagan columnas y valen puntos. El color no importa.</td></tr>
+<tr><td><b>Comedero y 5 dados</b></td><td>Muestran qué comida se puede tomar.</td></tr>
+<tr><td><b>Bandeja de aves</b></td><td>Exhibe 3 cartas boca arriba.</td></tr>
+<tr><td><b>Tablero y 8 losetas de objetivo</b></td><td>Dicen qué se premia en cada ronda. Las losetas tienen dos caras.</td></tr>
+<tr><td><b>Ficha de inicio y bloc</b></td><td>Marcan quién empieza y ayudan a sumar.</td></tr></tbody></table></div>
+<div class="b"><h3>Los 5 tipos de comida</h3><p>Invertebrado (oruga), semilla (trigo), pez, fruta (cerezas) y roedor. Los dados tienen además una cara doble de invertebrado y semilla.</p></div></section>
+
+<section id="preparacion"><h2>Preparar la partida</h2><p class="lead">Primero la mesa, luego cada persona y al final eliges tus cartas.</p>
+<div class="b"><h3>Paso 1. El centro de la mesa</h3><ol><li>Baraja las cartas de ave y pon el mazo junto a la bandeja.</li><li>Coloca <b>3 aves boca arriba</b> en la bandeja.</li><li>Deja comida y huevos en una reserva al alcance de todos.</li><li>Lanza los <b>5 dados</b> por el comedero.</li><li>Elige el lado del tablero de objetivos: verde para competir por lugares o azul para sumar por tu cuenta.</li><li>Baraja las losetas sin mirar y pon <b>una al azar en cada una de las 4 rondas</b>. Las demás vuelven a la caja.</li><li>Baraja las cartas de bonificación y déjalas en un mazo.</li></ol></div>
+<div class="b"><h3>Paso 2. Reparte a cada persona</h3><ul><li>1 tablero.</li><li>8 cubos de un color.</li><li>5 cartas de ave.</li><li>2 cartas de bonificación.</li><li>5 comidas: una de cada tipo.</li></ul></div>
+<div class="b"><h3>Paso 3. Elige qué aves conservas</h3><p>Por cada ave que te quedes, descartas 1 comida. Aves más comidas siempre suman 5.</p>
+<table class="num"><thead><tr><th>Aves que conservas</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Comidas que te quedan</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="tip"><p><b>Cómo decidir:</b> quédate con aves que puedas pagar con la comida que conserves. 2 o 3 aves suele ser un punto cómodo para empezar.</p></div></div>
+<div class="b"><h3>Paso 4. Elige tu bonificación</h3><p>Mira tus 2 cartas al mismo tiempo que decides las aves. Conserva 1 y descarta la otra.</p></div>
+<div class="b"><h3>Paso 5. ¿Quién empieza?</h3><p>Se elige al azar y recibe la ficha de inicio. Se juega en el sentido del reloj.</p></div></section>
+
+<style>.cw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px 40px;align-items:center;background:var(--w);color:#fff;border-radius:14px;padding:26px 20px}.cw svg{width:100%;max-width:360px;height:auto;margin:auto;display:block}</style>
+<section id="carta"><h2>Leer una carta de ave</h2><p class="lead">Todo lo que necesitas para jugarla está a la izquierda y en la franja del poder.</p>
+<div class="cw b"><svg viewBox="0 0 400 460" role="img" aria-label="Carta de ave de ejemplo con seis partes numeradas" font-family="Cabin,sans-serif">
+<rect x="46" y="16" width="308" height="434" rx="14" fill="#0e3f5e"/><rect x="40" y="8" width="308" height="434" rx="14" fill="#fffdf4"/>
+<path d="M54 8h76v104a10 10 0 0 1-10 10H64a10 10 0 0 1-10-10z" fill="#d9d5c6"/><path d="M92 20l22 22-22 22-22-22z" fill="#2a6649"/><path d="M92 28l10 18H82z" fill="#fff"/>
+<path d="M68 92q8-12 14 0t14 0" stroke="#4d7d2e" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="112" cy="93" r="7" fill="#c02f3b"/>
+<text x="146" y="48" font-size="22" font-weight="700" fill="#14241d">Ave de ejemplo</text>
+<text x="62" y="170" font-size="32" font-weight="700" fill="#14241d">4</text><path d="M86 146q20 12 2 30q-10-12-2-30" fill="#8a8674"/>
+<path d="M58 200h34q-2 22-17 22t-17-22z" fill="#8a8674"/>
+<g fill="#8a8674"><ellipse cx="64" cy="254" rx="7" ry="10"/><ellipse cx="84" cy="254" rx="7" ry="10"/><ellipse cx="74" cy="280" rx="7" ry="10"/></g>
+<path d="M130 292q90-24 196-10" stroke="#6b4327" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M146 262L118 326l22-4 44-44z" fill="#7a3b1c"/><path d="M144 268q20-84 92-104q10-38 44-34q30 6 28 38q-4 84-76 108q-50 14-88-8z" fill="#d9652e"/><path d="M190 278q74-8 108-86q4 78-66 94q-26 4-42-8z" fill="#f6d9a5"/><path d="M150 262q18-56 88-66q-8 58-88 66z" fill="#8f4420"/><path d="M306 150l26 10-25 8z" fill="#33302a"/><circle cx="288" cy="152" r="5" fill="#14241d"/>
+<path d="M218 284v10M236 282v10" stroke="#33302a" stroke-width="4"/>
+<text x="276" y="332" font-size="17" fill="#14241d">24 cm</text>
+<path d="M40 350h308v66H40z" fill="#c4783a"/><text x="54" y="377" font-size="16" font-weight="700" fill="#1f1005">AL ACTIVARSE: obtén 1 semilla</text><text x="54" y="400" font-size="16" fill="#1f1005">de la reserva.</text>
+<g font-size="17" font-weight="700" text-anchor="middle"><g fill="#c23b17"><circle cx="36" cy="42" r="15"/><circle cx="36" cy="92" r="15"/><circle cx="36" cy="160" r="15"/><circle cx="36" cy="210" r="15"/><circle cx="36" cy="264" r="15"/><circle cx="346" cy="326" r="15"/><circle cx="36" cy="384" r="15"/></g><g fill="#fff"><text x="36" y="48">1</text><text x="36" y="98">2</text><text x="36" y="166">3</text><text x="36" y="216">4</text><text x="36" y="270">5</text><text x="346" y="332">6</text><text x="36" y="390">7</text></g></g></svg><ol><li><b>Hábitat</b></li><li><b>Costo en comida</b></li><li><b>Puntos</b></li><li><b>Tipo de nido</b></li><li><b>Límite de huevos</b></li><li><b>Envergadura</b></li><li><b>Poder</b></li></ol></div><p style="font-size:15px;color:var(--soft);margin-top:8px">Carta inventada para esta guía.</p>
+<div class="b"><h3>1. Hábitat</h3><p>Indica en qué fila puede ir: bosque, pradera o humedal. Si muestra varios símbolos, eliges una sola fila al jugarla.</p></div>
+<div class="b"><h3>2. Costo en comida</h3><ul><li>Con «+», pagas todo lo que aparece.</li><li>Con «/», pagas una opción o la otra.</li><li>El símbolo multicolor acepta cualquier comida.</li><li>El círculo tachado significa que no cuesta comida.</li></ul></div>
+<div class="b"><h3>3. Puntos</h3><p>Los sumas al final solo si el ave está en tu tablero. Las cartas que se quedan en tu mano no valen nada.</p></div>
+<div class="b"><h3>4. Tipo de nido</h3><p>Hay plataforma, cuenco, cavidad y suelo. No da nada por sí solo: cuenta para objetivos, bonificaciones y algunos poderes. El de <b>estrella es comodín</b> y vale como cualquiera de los cuatro.</p></div>
+<div class="b"><h3>5. Límite de huevos</h3><p>Los huevitos dibujados son el máximo que caben en esa ave. No son huevos que ganes al jugarla.</p></div>
+<div class="b"><h3>6. Envergadura</h3><p>Es la medida de sus alas en centímetros. La usan los depredadores y algunas bonificaciones.</p></div>
+<div class="b"><h3>7. Poder</h3><p>El color de la franja dice cuándo se usa. Está explicado en <a href="#poderes">Poderes de las aves</a>. Algunas aves no tienen poder.</p></div></section>
+
+<section id="turno"><h2>Cómo funciona un turno</h2><p class="lead">Haces una sola acción, gastas un cubo y le toca a la siguiente persona.</p>
+<div class="b"><h3>Las 4 acciones</h3><ul><li><a href="#jugar"><b>Jugar un ave</b></a>: bajas una carta de tu mano.</li><li><a href="#comida"><b>Obtener comida</b></a>: usas el bosque.</li><li><a href="#huevos"><b>Poner huevos</b></a>: usas la pradera.</li><li><a href="#robar"><b>Robar cartas</b></a>: usas el humedal.</li></ul><p>Puedes repetir la misma acción cuantas veces quieras, incluso en turnos seguidos.</p></div>
+<div class="b"><h3>Comida, huevos y cartas siguen los mismos 3 pasos</h3><ol><li><b>Coloca el cubo</b> en el espacio sin ave más a la izquierda de esa fila y gana lo que muestra.</li><li><b>Haz el cambio opcional</b>, si ese espacio lo tiene. Máximo una vez.</li><li><b>Mueve el cubo a la izquierda</b>, ave por ave, usando los poderes marrones que quieras. Al llegar al extremo, déjalo ahí. Terminó tu turno.</li></ol></div>
+<div class="b"><h3>Cuánto ganas según tus aves en la fila</h3><table class="num"><thead><tr><th>Aves en la fila</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Comida</td><td>1</td><td>1*</td><td>2</td><td>2*</td><td>3</td><td>3*</td></tr><tr><td>Huevos</td><td>2</td><td>2*</td><td>3</td><td>3*</td><td>4</td><td>4*</td></tr><tr><td>Cartas</td><td>1</td><td>1*</td><td>2</td><td>2*</td><td>3</td><td>3*</td></tr></tbody></table><p style="margin-top:10px">* Hay cambio opcional para ganar 1 más.</p></div>
+<div class="b"><h3>¿Por qué el cubo empieza a la derecha de mis aves?</h3><p>Tus aves tapan los espacios de la izquierda. El primero que queda a la vista está más a la derecha y da más. Por eso llenar una fila mejora su acción.</p></div></section>
+
+<style>.eg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 14px;text-align:center;font-size:14px;line-height:1.25}.eg div{background:#6b2f63;color:#fff;border-radius:7px;padding:10px 2px}.eg b{display:block;font-size:24px}</style>
+<section id="jugar"><h2>Jugar un ave</h2><p class="lead">Pagas huevos y comida, colocas la carta y usas su poder solo si dice «al jugarse».</p>
+<div class="b"><h3>Paso 1. Elige ave y fila</h3><p>Va en el espacio libre más a la izquierda de su hábitat. No puedes saltarte espacios. Pon tu cubo arriba de esa columna.</p></div>
+<div class="b"><h3>Paso 2. Paga los huevos de la columna</h3><div class="eg"><div>Col. 1<b>0</b></div><div>Col. 2<b>1</b></div><div>Col. 3<b>1</b></div><div>Col. 4<b>2</b></div><div>Col. 5<b>2</b></div></div><p>Los quitas de cualquiera de tus aves y vuelven a la reserva. La primera ave de cada fila no cuesta huevos.</p></div>
+<div class="b"><h3>Paso 3. Paga la comida</h3><p>Usa las fichas junto a tu tablero. Si te falta un tipo, puedes dar <b>2 comidas cualesquiera como 1</b> del que necesitas. Por ejemplo, 1 fruta y 1 roedor valen como 1 pez.</p></div>
+<div class="b"><h3>Paso 4. Coloca el ave</h3><p>Pon la carta en su espacio y mueve el cubo al extremo izquierdo de «Jugar un ave».</p></div>
+<div class="b"><h3>Paso 5. Usa su poder, si es «al jugarse»</h3><p>Los poderes marrones y rosas no se usan en este momento. Tampoco se activan las demás aves de la fila ni ganas comida, huevos o cartas de ese espacio.</p></div>
+<div class="tip b"><h3>¿Cuántas aves puedo jugar sin tener huevos?</h3><p>Hasta 3: una en la primera columna de cada fila. Para la segunda ave de cualquier fila ya necesitas 1 huevo.</p></div></section>
+
+<section id="comida"><h2>Obtener comida</h2><p class="lead">Fila del bosque. Sirve para pagar aves y funciona aunque no tengas ninguna ahí.</p>
+<div class="b"><h3>Cuántos dados tomas</h3><div class="six r0" data-r="0"></div></div>
+<div class="b"><h3>Paso a paso</h3><ol><li>Coloca el cubo en el espacio libre más a la izquierda del bosque.</li><li>Elige un dado del comedero, sácalo y toma la ficha de esa comida.</li><li>Repite hasta completar los dados que te tocan.</li><li>Si tu espacio tiene «+1», puedes descartar 1 carta de tu mano para tomar otro dado.</li><li>Activa los poderes marrones del bosque, de derecha a izquierda.</li></ol></div>
+<div class="b"><h3>Cómo leer los dados</h3><p>Cada dado da <b>1 comida</b>. En la cara doble eliges invertebrado o semilla, no ambas. Solo puedes tomar lo que muestran los dados que siguen en el comedero.</p></div>
+<div class="b"><h3>Cuándo se vuelven a lanzar</h3><ul><li><b>Comedero vacío:</b> se lanzan los 5 dados.</li><li><b>Todos los que quedan muestran la misma cara:</b> antes de tomar comida, puedes lanzar los 5. También vale si queda un solo dado.</li><li>La cara doble cuenta como una cara distinta.</li></ul><p>Los dados que ya se tomaron se quedan fuera hasta que se vuelvan a lanzar todos.</p></div>
+<div class="b"><h3>¿«Del comedero» o «de la reserva»?</h3><p>Si un poder dice <b>comedero</b>, necesitas un dado con esa comida. Si dice <b>reserva</b>, tomas la ficha directamente, sin dados.</p></div>
+<div class="b"><h3>Límites</h3><p>No hay máximo de comida y se conserva entre rondas. Tus fichas están a la vista de todos.</p></div></section>
+
+<section id="huevos"><h2>Poner huevos</h2><p class="lead">Fila de la pradera. Los huevos pagan aves nuevas y valen 1 punto cada uno al final.</p>
+<div class="b"><h3>Cuántos huevos pones</h3><div class="six r1" data-r="1"></div></div>
+<div class="b"><h3>Paso a paso</h3><ol><li>Coloca el cubo en el espacio libre más a la izquierda de la pradera.</li><li>Toma esa cantidad de huevos y ponlos sobre tus aves.</li><li>Si tu espacio tiene «+1», puedes pagar 1 comida para poner otro huevo.</li><li>Activa los poderes marrones de la pradera, de derecha a izquierda.</li></ol></div>
+<div class="b"><h3>¿En qué aves los pongo?</h3><p>En las que quieras, de <b>cualquier fila</b>. Puedes repartirlos o ponerlos todos en una, sin pasar el límite de cada ave.</p></div>
+<div class="b"><h3>¿Y si no caben?</h3><p>Los que sobran se pierden. No puedes guardarlos fuera de las aves. Si no tienes ninguna ave, la acción no te sirve.</p></div>
+<div class="b"><h3>Ejemplo</h3><p>Tienes 1 ave en la pradera y otra en el bosque. Pones 2 huevos: 1 en cada una. Pagas 1 fruta y agregas un tercero en la del bosque.</p></div></section>
+
+<section id="robar"><h2>Robar cartas</h2><p class="lead">Fila del humedal. Así consigues nuevas aves para jugar.</p>
+<div class="b"><h3>Cuántas cartas robas</h3><div class="six r2" data-r="2"></div></div>
+<div class="b"><h3>Paso a paso</h3><ol><li>Coloca el cubo en el espacio libre más a la izquierda del humedal.</li><li>Roba esa cantidad: de las 3 visibles, de la parte superior del mazo o mezclando ambas.</li><li>Si tu espacio tiene «+1», puedes descartar 1 huevo de un ave para robar otra carta.</li><li>Activa los poderes marrones del humedal, de derecha a izquierda.</li><li>Al terminar tu turno, rellena la bandeja.</li></ol></div>
+<div class="b"><h3>La bandeja</h3><p>Los huecos no se rellenan mientras robas, solo al final del turno. Al cerrar cada ronda se descartan las visibles y se ponen 3 nuevas.</p></div>
+<div class="b"><h3>Límites</h3><p>No hay máximo de cartas en la mano. Si se acaba el mazo, barajen los descartes y formen otro.</p></div></section>
+
+<style>.t{display:inline-block;padding:4px 12px;border-radius:6px;font-weight:700;margin-bottom:8px;color:#1f1005}</style>
+<section id="poderes"><h2>Poderes de las aves</h2><p class="lead">El color de la franja dice cuándo se usa. Todos son opcionales.</p>
+<div class="b"><span class="t" style="background:#d48a4c">Marrón</span><h3>Al activarse</h3><p>Se usa cada vez que haces la acción de su fila. Un ave marrón del bosque se activa cuando obtienes comida; una de la pradera, cuando pones huevos; una del humedal, cuando robas cartas.</p><p>No importa qué da el poder: un ave del bosque puede darte cartas o huevos. Van de derecha a izquierda, y puedes saltarte las que no quieras.</p></div>
+<div class="b"><span class="t" style="background:#fff;border:1px solid #b9a99c">Sin color</span><h3>Al jugarse</h3><p>Se usa una sola vez, justo cuando colocas el ave. Si no lo usas entonces, ya no podrás hacerlo.</p></div>
+<div class="b"><span class="t" style="background:#f2a3b8">Rosa</span><h3>Una vez entre turnos</h3><p>Se dispara cuando otra persona hace lo que indica la carta. Funciona máximo una vez entre un turno tuyo y el siguiente. Conviene avisar qué lo activa para que todos te ayuden a recordarlo.</p></div>
+<div class="b"><h3>Almacenar comida</h3><p>La ficha queda sobre el ave. Ya no puedes gastarla y vale 1 punto al final.</p></div>
+<div class="b"><h3>Solapar cartas (bandada)</h3><p>Metes una carta debajo del ave. Vale 1 punto al final, sin importar qué ave sea. Ya no cuenta como carta de tu mano ni como ave jugada.</p></div>
+<div class="b"><h3>Depredadores</h3><p>Hay dos formas comunes de cazar:</p><ul><li><b>Con el mazo:</b> revelas la carta superior. Si su envergadura es menor que la indicada, la solapas; si no, la descartas.</li><li><b>Con dados:</b> lanzas los que están fuera del comedero. Si sale la comida indicada, la almacenas en el ave.</li></ul></div>
+<div class="b"><h3>Poderes que ayudan a todos</h3><p>Algunos dan algo a cada persona. Los demás no usan cubos. Si una carta contradice una regla general, manda la carta.</p><ul><li><a href="#hab-todos">Todos obtienen un dado: paso a paso</a></li><li><a href="#hab-comedero">Qué pasa si el comedero se vacía</a></li><li><a href="#hab-otras">Otras habilidades explicadas</a></li></ul></div></section>
+
+<style>.ch{list-style:none;padding:0;display:grid;gap:8px;margin:12px 0}.ch li{max-width:none;margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;background:#2a6649;color:#fff;border-radius:9px;padding:12px 14px}.ch .x{background:var(--g);color:#2b1f00}</style>
+<section id="hab-todos"><h2>Todos obtienen un dado</h2><p class="lead">«Cada jugador obtiene 1 dado del comedero, empezando por quien tú elijas».</p>
+<div class="ans b"><h3>¿Los demás usan sus cubos?</h3><p><b>No.</b> Solo tú gastas el cubo que ya habías puesto para la acción de esa fila. Para los demás es un beneficio gratis durante tu turno.</p></div>
+<div class="b"><h3>Paso a paso</h3><ol><li>Pones tu cubo en la fila, ganas lo normal y activas tus aves de derecha a izquierda.</li><li>Al llegar a esta ave, eliges quién toma primero. Puedes ser tú.</li><li>Esa persona toma 1 dado del comedero y gana esa comida.</li><li>Siguen los demás en el sentido del reloj, hasta que todos, incluido tú, tengan 1.</li><li>Activas las aves que te falten y termina tu turno.</li></ol></div>
+<div class="b"><h3>Qué no hacen los demás</h3><ul><li>No ponen cubos ni pierden su siguiente turno.</li><li>No activan sus aves marrones.</li><li>No hacen el cambio de carta por comida.</li></ul></div>
+<div class="b"><h3>Ejemplo con 4 personas y 2 dados en el comedero</h3><ol class="ch"><li><b>Ana</b><span>La eliges para empezar. Toma el pez.</span></li><li><b>Luis</b><span>Toma la semilla. El comedero queda vacío.</span></li><li class="x"><b>Relanzar</b><span>Se lanzan los 5 dados al comedero.</span></li><li><b>Sofía</b><span>Toma 1 dado. Quedan 4.</span></li><li><b>Tú</b><span>Tomas 1 dado. Quedan 3 para el siguiente turno.</span></li></ol><p>Cada quien ganó 1 comida y solo tú usaste un cubo.</p></div>
+<div class="tip b"><h3>¿A quién conviene elegir?</h3><p>Empieza tú si necesitas una comida de la que quedan pocos dados. El poder es opcional: puedes no usarlo si ayuda más a los demás que a ti.</p></div></section>
+
+<section id="hab-comedero"><h2>Si el comedero se vacía</h2><p class="lead">Relanzar cambia qué comida hay disponible, no cuánta te toca.</p>
+<div class="ans b"><h3>Si me toca vacío, ¿tiro los 5 y me quedo 5 comidas?</h3><p><b>No.</b> Lanzas los 5 para rellenar el comedero y tomas solo los que te corresponden. Los demás dados se quedan para quien siga.</p></div>
+<div class="b"><h3>Cuántos dados tomas</h3><ul><li><b>Con «todos obtienen un dado»:</b> 1 por persona, aunque te haya tocado relanzar.</li><li><b>Con tu acción de obtener comida:</b> los que marca tu espacio del bosque.</li><li><b>Con otro poder:</b> los que diga la carta.</li></ul></div>
+<div class="b"><h3>Ejemplo: te tocan 3 y solo queda 1 dado</h3><ol class="ch"><li><b>1 dado</b><span>Tomas el que queda. El comedero está vacío.</span></li><li class="x"><b>Relanzar</b><span>Lanzas los 5 dados.</span></li><li><b>2 dados</b><span>Eliges los 2 que te faltan. Quedan 3 en el comedero.</span></li></ol></div>
+<div class="b"><h3>Todos los dados muestran la misma cara</h3><p>Quien está por tomar comida puede lanzar los 5 antes de elegir. También vale cuando queda un solo dado. Es opcional, y también aplica a mitad de un reparto.</p></div></section>
+
+<section id="hab-otras"><h2>Otras habilidades</h2><p class="lead">Las más comunes del juego base. Si algo no coincide con tu carta, manda el texto de la carta.</p>
+<div class="b"><h3>Todos ganan algo de la reserva</h3><p>Por ejemplo, 1 semilla o 1 pez para cada quien. Se toma la ficha directamente, sin dados. Nadie más usa cubos.</p></div>
+<div class="b"><h3>Todos roban una carta</h3><p>Cada persona roba lo que diga la carta. No activan su humedal ni hacen el cambio de huevo por carta.</p></div>
+<div class="b"><h3>Todos ponen un huevo en cierto nido</h3><p>Cada persona pone 1 en un ave suya con ese nido y espacio libre. El nido de estrella también sirve. Quien no tenga dónde ponerlo, lo pierde. Algunas cartas te dejan poner uno extra solo a ti.</p></div>
+<div class="b"><h3>Robar varias cartas y repartirlas</h3><p>Robas las que indique la carta y cada persona elige 1, en el orden que diga el texto. La que sobra es para ti.</p></div>
+<div class="b"><h3>Gana quien tiene menos aves en una fila</h3><p>Se compara la fila indicada. Si hay empate, todas las personas empatadas reciben el beneficio. Puedes ser una de ellas.</p></div>
+<div class="b"><h3>Solapar una carta de tu mano y ganar algo</h3><p>Primero metes 1 carta de tu mano debajo del ave. Solo si lo haces recibes lo demás: robar una carta, poner un huevo o ganar comida.</p></div>
+<div class="b"><h3>Cambiar un huevo por comida o cartas</h3><p>Descartas el huevo del ave que permita la carta. Algunas dicen «de otra de tus aves», así que no puedes usar el de esa misma.</p></div>
+<div class="b"><h3>Jugar un ave adicional</h3><p>Juegas otra ave en el mismo turno y en el hábitat indicado. Pagas su costo normal de comida y huevos, pero no usas otro cubo.</p></div>
+<div class="b"><h3>Repetir un poder marrón</h3><p>Eliges otra ave de la misma fila y usas su poder marrón una vez más. No necesitas otro cubo.</p></div>
+<div class="b"><h3>Repetir el poder de un depredador (calavera)</h3><p>«Repite un poder ☠ en este hábitat»: eliges un depredador tuyo de la misma fila y usas su poder una vez más. Es un intento nuevo y puede fallar. Lo que ganes va en el depredador copiado. Sin depredadores en esa fila, no hace nada.</p></div>
+<div class="b"><h3>Mover el ave a otro hábitat</h3><p>Solo si está a la derecha de todas las demás en su fila. Pasa al espacio libre más a la izquierda de la otra fila, con sus huevos y cartas.</p></div>
+<div class="b"><h3>Cazar cuando otra persona hace algo</h3><p>Es un poder rosa. Por ejemplo, ganas comida cuando el depredador de otra persona tiene éxito. No usas cubo y funciona máximo una vez entre tus turnos.</p></div></section>
+
+<style>.caja{container-type:inline-size;color-scheme:light;--mesa:#12393d;--carta:#efe8d6;--ink:#352c22;background:var(--mesa);color:#fff;border-radius:16px;padding:14px;margin-top:22px;font-size:16px;line-height:1.45;
+button{background:#fff;color:var(--ink)}button:disabled{opacity:.4;cursor:default}h2{font-size:23px}
+.lado{width:fit-content;max-width:100%;margin-bottom:14px}.qc{background:#fff8e6;color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:10px}.pz .qc p{color:var(--ink);margin:0 0 6px}.pz .qc p:last-child{margin:0}
+
+.lado{display:flex;background:#0b2629;border-radius:10px;padding:4px;gap:4px}.lado button{background:none;color:#fff}.lado [aria-pressed=true]{background:#7fb526;color:#1c2607}.lado #az[aria-pressed=true]{background:#7fcfd0;color:#0d2f31}
+.g2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}@container(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+.bd{background:var(--carta);color:var(--ink);border-radius:14px;padding:10px;box-shadow:0 7px 0 #0a2427}
+.rn{display:grid;grid-template-columns:28px clamp(82px,24%,150px) minmax(0,1fr);gap:8px;padding:8px;border-radius:10px;align-items:stretch;cursor:pointer;border:2px solid transparent}
+.rn.ac{border-color:#c23b17;background:#fff8e6}
+.rn>button{writing-mode:vertical-rl;transform:rotate(180deg);background:none;padding:0;font:700 17px/1 "Cabin Condensed","Arial Narrow",sans-serif;border-radius:5px}
+.ob{border:2px solid var(--ink);border-radius:8px;display:grid;place-content:center;justify-items:center;text-align:center;font-size:13px;line-height:1.15;font-weight:600;padding:6px 4px;min-height:106px;gap:5px;background:#f7f2e4}.ob svg{height:38px;width:auto;max-width:100%}
+.tk>span{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:2px solid var(--ink);border-radius:3px;height:calc(100% - 24px);min-height:86px}
+.c{padding:6px 2px;text-align:center;border-left:1px solid var(--ink);background:color-mix(in srgb,var(--p) var(--m),var(--carta))}.c:first-child{border:0}
+.c b{font:700 22px/1.1 "Cabin Condensed","Arial Narrow",sans-serif;display:block}.c small{font-size:13px;line-height:1.1;display:block}
+.cu{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}
+.q{width:22px;height:22px;border-radius:4px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;line-height:1;color:#fff;border:1.5px solid #fff;box-shadow:0 1px 3px #0007;flex:none}
+@container(max-width:480px){.rn{grid-template-columns:22px 82px minmax(0,1fr);gap:6px;padding:7px 3px}.bd{padding:6px}.q{width:19px;height:19px}}
+.pz{background:#0b2629;border-radius:14px;padding:18px;margin-bottom:18px}.pz h2{font-size:23px;margin-bottom:8px}.pz p{margin:0 0 12px;color:#c5dcdc}
+select,.nm{width:100%;height:46px;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:0 10px;font-size:16px}
+.jl{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #2b5155}.jl .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jl .q{width:28px;height:28px;font-size:15px}
+.st{display:flex;align-items:center;gap:4px}.st button{width:44px;padding:0;font-size:22px}.st output{width:32px;text-align:center;font-weight:700;font-size:20px}.pt{width:52px;text-align:right;font-weight:700;color:var(--g)}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bt .o{background:#2b5155;color:#fff}
+.tt{font:700 26px/1 "Cabin Condensed","Arial Narrow",sans-serif;color:var(--g)}.x{background:#2b5155;color:#fff;width:44px;padding:0;font-size:20px}
+.dt{color:#c5dcdc;font-size:14px}
+@container(max-width:480px){.jl:has(.st){flex-wrap:wrap}.jl:has(.st) .n{flex:1 0 70%}.jl .st{margin-left:38px;flex:1 0 140px}}}
+.los{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.los .b{margin:0;border:2px solid var(--line);border-radius:12px;padding:16px}.los svg{height:42px;max-width:100%;display:block;margin-bottom:10px;background:#f7f2e4;border-radius:8px;padding:5px 8px;width:auto}.los p{margin-bottom:7px}</style>
+<section id="tablero"><h2>Tablero de objetivos</h2><p class="lead">Úsalo en lugar del de cartón. Anotas cuántos tiene cada quien y los cubos se colocan solos.</p>
+<div class="caja"><div class="lado" role="group" aria-label="Lado del tablero"><button id="ve">Verde: mayoría</button><button id="az">Azul: 1 por cada</button></div><div class="g2"><div><div class="bd" id="bd"></div>
+<div class="bt"><button class="o" id="un">Deshacer</button><button class="o" id="al">Objetivos al azar</button><button class="o" id="nu">Nueva partida</button></div>
+<div id="cf" class="pz" hidden style="margin-top:12px"><p>Se borran los conteos y objetivos. Los nombres se quedan.</p><div class="bt"><button id="si">Sí, empezar de cero</button><button class="o" id="no">Cancelar</button></div></div></div>
+<div><section class="pz" id="ct" aria-label="Contar la ronda"></section>
+<section class="pz"><h2>Total de objetivos</h2><div id="to"></div></section>
+<section class="pz"><h2>Jugadores</h2><div id="ju"></div><div class="bt"><button id="mas">Agregar jugador</button></div></section></div></div></div>
+<div class="b"><h3>Cómo usar este tablero</h3><ol><li>Escribe los nombres y agrega jugadores, hasta 5.</li><li>Elige el lado, verde o azul. Úsenlo toda la partida.</li><li>Toca cada ronda y elige la loseta que les salió, o usa «Objetivos al azar».</li><li>Cuando todos gasten sus cubos, toca la ronda y anota con «+» cuántos tiene cada quien.</li><li>Pon 0 a quien no tenga ninguno. Un guion significa que falta contarlo.</li><li>Al final, suma tu total de objetivos en la <a href="#puntos">calculadora</a>.</li></ol><p>La partida se guarda en este navegador. Si te equivocas, usa «Deshacer».</p></div>
+<div class="b"><h3>¿Anoto puntos o cantidades?</h3><p><b>Cantidades.</b> Si tienes 7 huevos en el bosque, anotas 7. El tablero los convierte: en el azul serían 5 puntos, que es el máximo; en el verde depende de cuántos tengan los demás.</p></div>
+<div class="b"><h3>¿También uso los cubos de verdad?</h3><p>Sí, para tus turnos. Al cerrar cada ronda aparta 1 cubo de los tuyos, como si lo dejaras en el tablero de cartón. Así juegas 8, 7, 6 y 5 turnos.</p></div></section>
+
+<section id="losetas"><h2>Las 16 losetas, una por una</h2><p class="lead">Qué se cuenta exactamente, qué no y un ejemplo. Las 8 losetas del juego base tienen dos caras.</p>
+<div class="tip"><p><b>La regla más confundida:</b> si la loseta muestra solo huevos, cuentas huevos. Si muestra un ave con huevo, cuentas aves.</p></div>
+<div class="los" id="los" style="margin-top:22px"></div></section>
+
+<style>.rd{display:grid;gap:10px;margin:14px 0}.rd div{display:flex;align-items:center;gap:12px}.rd b{width:78px;flex:none}.rd i{display:flex;gap:5px}.rd u{width:clamp(13px,4.2vw,28px);aspect-ratio:1;border-radius:4px;background:var(--w)}.rd u.x{background:none;border:2px solid var(--a)}</style>
+<section id="rondas"><h2>Rondas y objetivos</h2><p class="lead">Son 4 rondas. En cada una tienes un turno menos que en la anterior.</p>
+<div class="b"><h3>Turnos por ronda</h3><div class="rd" id="rd"></div><p>La ronda acaba cuando todos usaron sus cubos. Luego dejas 1 cubo en el objetivo, aunque hayas sacado 0 puntos. Ese cubo ya no regresa y por eso pierdes un turno.</p></div>
+<div class="b"><h3>Qué hacer al cerrar una ronda</h3><ol><li>Retira los cubos de tu tablero.</li><li>Puntúen el objetivo de la ronda.</li><li>Descarten las aves de la bandeja y pongan 3 nuevas.</li><li>Pasen la ficha de inicio en el sentido del reloj.</li></ol><p>Conservas tus aves, huevos, comida y cartas.</p></div>
+<div class="ans b"><h3>¿Qué son las losetas de objetivo?</h3><p>Son fichas cuadradas de cartón que vienen sueltas en la caja. Cada una muestra <b>qué se cuenta</b> al final de una ronda. El tablero de objetivos solo dice <b>cuántos puntos</b> se ganan.</p></div>
+<div class="b"><h3>Cómo se colocan las losetas</h3><ol><li>Revuelve las 8 sin ver.</li><li>Pon una al azar en cada uno de los 4 cuadros vacíos, con cualquiera de sus dos caras hacia arriba.</li><li>Guarda las 4 que sobran.</li></ol><p>Todos ven desde el inicio qué se premiará en cada ronda. Usan un solo lado del tablero, verde o azul, durante toda la partida.</p></div>
+<div class="b"><h3>Ejemplo: sale «aves en el bosque» en la ronda 1</h3><p>Al acabar los cubos, cada quien cuenta las aves de su fila del bosque. Estos son los puntos:</p><table class="num"><thead><tr><th>Aves en el bosque</th><th>Lado verde</th><th>Lado azul</th></tr></thead><tbody><tr><td>Tú: 3</td><td>4</td><td>3</td></tr><tr><td>Ana: 2</td><td>1</td><td>2</td></tr><tr><td>Luis: 0</td><td>0</td><td>0</td></tr></tbody></table><p style="margin-top:12px">En el verde importa quién tiene más. En el azul ganas 1 por cada una, máximo 5. Marcas tu resultado con un cubo que se queda ahí, y en la ronda 2 se cuenta lo que diga la segunda loseta.</p></div>
+<div class="b"><h3>Qué puede pedir un objetivo</h3><ul><li>Aves en un hábitat.</li><li>Huevos en las aves de un hábitat.</li><li>Huevos en aves con cierto nido.</li><li>Aves con cierto nido que tengan al menos 1 huevo.</li><li>Grupos de 3 huevos, uno en cada hábitat.</li><li>Total de aves jugadas.</li></ul><p>Solo cuenta lo que tienes en ese momento. No gastas ni pierdes nada al puntuar.</p></div>
+<div class="b"><h3>Lado verde: compites por lugares</h3><table class="num"><thead><tr><th>Ronda</th><th>1.º</th><th>2.º</th><th>3.º</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>1</td><td>0</td></tr><tr><td>2</td><td>5</td><td>2</td><td>1</td></tr><tr><td>3</td><td>6</td><td>3</td><td>2</td></tr><tr><td>4</td><td>7</td><td>4</td><td>3</td></tr></tbody></table><p style="margin-top:12px">El cuarto y quinto lugar ganan 0. Necesitas al menos 1 de lo que se cuenta para ganar puntos.</p></div>
+<div class="b"><h3>Empates en el lado verde</h3><p>Sumen los puntos de los lugares ocupados y divídanlos entre quienes empataron, redondeando hacia abajo. Dos primeros en la ronda 2 ocupan 1.º y 2.º: (5 + 2) ÷ 2 = 3 para cada uno. La siguiente persona queda en 3.º.</p></div>
+<div class="b"><h3>Empates caso por caso</h3><p>Puntos que gana <b>cada</b> persona empatada:</p><table class="num"><thead><tr><th>Empatan</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th></tr></thead><tbody><tr><td>2 en 1.º</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>3 en 1.º</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>4 en 1.º</td><td>1</td><td>2</td><td>2</td><td>3</td></tr><tr><td>5 en 1.º</td><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>2 en 2.º</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>3 en 2.º</td><td>0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>4 en 2.º</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>2 en 3.º</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>3 en 3.º</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table><p style="margin-top:12px">Quien sigue ocupa el lugar que queda: si 2 empatan en 1.º, la siguiente persona es 3.º, no 2.º. Quien tenga 0 no gana puntos, aunque empate. En el lado azul no hay empates.</p></div>
+<div class="b"><h3>Lado azul: sumas por tu cuenta</h3><p>Ganas 1 punto por cada elemento, con máximo de 5 por ronda. Es más sencillo para una primera partida.</p></div></section>
+
+<section id="bonificacion"><h2>Cartas de bonificación</h2><p class="lead">Son metas personales que se puntúan una sola vez, al final de la partida.</p>
+<div class="b"><h3>Cómo dan puntos</h3><ul><li><b>Por cada ave</b> que cumpla la condición.</li><li><b>Por niveles:</b> cierta cantidad de aves da unos puntos y una cantidad mayor da más. Cobras solo el nivel que alcanzaste.</li></ul></div>
+<div class="b"><h3>Qué aves cuentan</h3><p>Las que jugaste en tu tablero. No cuentan las de tu mano ni las solapadas. Una misma ave puede servir para varias bonificaciones.</p></div>
+<div class="b"><h3>Cómo conseguir más</h3><p>Empiezas con 1. Algunas aves te permiten robar otras: por ejemplo, tomar 2 y conservar 1.</p></div></section>
+
+<style>.sc{background:var(--f);color:#fff;border-radius:14px;padding:22px}.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 34px;margin-bottom:20px}.calc label{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #4c7763;padding-bottom:10px;line-height:1.3}.calc input{width:84px;height:46px;flex:none;border:0;border-radius:8px;background:#fff;color:#14241d;font-size:20px;font-weight:700;text-align:center}.tot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.tot output{font:900 52px/1 Overlock,Cabin,sans-serif;color:var(--g)}.tot button{background:#fff;color:#14241d}</style>
+<section id="puntos"><h2>Puntuación final</h2><p class="lead">Al cerrar la ronda 4 sumas seis cosas.</p>
+<div class="b"><h3>Qué suma</h3><ol><li>Los puntos impresos en tus aves jugadas.</li><li>Tus cartas de bonificación.</li><li>Los objetivos de las 4 rondas (<a href="#tablero">tablero</a>).</li><li>1 punto por cada huevo en tus aves.</li><li>1 punto por cada comida almacenada sobre aves.</li><li>1 punto por cada carta solapada.</li></ol></div>
+<div class="b"><h3>Qué no suma</h3><p>Las cartas en tu mano y la comida suelta junto a tu tablero. Esa comida solo sirve para desempatar.</p></div>
+<div class="b sc"><h3>Calculadora</h3><p>Los números son un ejemplo; escribe los tuyos.</p><div class="calc" id="calc"></div><div class="tot"><span>Tu total</span><output id="tot"></output><button id="clr">Poner en cero</button></div></div>
+<div class="b"><h3>Empate en el total</h3><p>Gana quien tenga más comida sin usar. Si siguen iguales, comparten la victoria.</p></div></section>
+
+<style>.ex{list-style:none;padding:0;display:grid;gap:12px}.ex li{max-width:none;margin:0;border-radius:12px;padding:16px 18px}.ex h3{margin-bottom:4px}.ex p{margin-bottom:6px}.ex small{font-size:15px;font-weight:700}.pl{background:#6b2f63;color:#fff}</style>
+<section id="ejemplo"><h2>Una ronda de ejemplo</h2><p class="lead">Tus 8 turnos de la ronda 1, con aves inventadas. Fíjate cómo cambia lo que tienes.</p>
+<div class="b"><h3>Con qué empiezas</h3><p>Conservas 2 aves, así que te quedan 3 comidas: invertebrado, semilla y fruta.</p><ul><li><b>Ave A</b> (bosque): cuesta 1 semilla, caben 3 huevos. Marrón: obtén 1 semilla de la reserva.</li><li><b>Ave B</b> (pradera): cuesta 1 invertebrado y 1 fruta, caben 4 huevos. Sin poder.</li></ul></div>
+<ol class="ex b">
+<li class="pl"><h3>Turno 1: juegas el ave A</h3><p>Va en la columna 1 del bosque: 0 huevos y 1 semilla. Su poder marrón no se usa todavía.</p><small>Tienes: 2 comidas, 0 huevos, 1 carta</small></li>
+<li class="pl"><h3>Turno 2: juegas el ave B</h3><p>Va en la columna 1 de la pradera: 0 huevos, 1 invertebrado y 1 fruta.</p><small>Tienes: 0 comidas, 0 huevos, 0 cartas</small></li>
+<li class="r0"><h3>Turno 3: obtienes comida</h3><p>Con 1 ave en el bosque tomas 1 dado: pez. No tienes cartas para el cambio. Luego activas A y ganas 1 semilla.</p><small>Tienes: 2 comidas, 0 huevos, 0 cartas</small></li>
+<li class="r1"><h3>Turno 4: pones huevos</h3><p>Con 1 ave en la pradera pones 2. Pagas el pez para poner 1 más. Dejas 1 en A y 2 en B.</p><small>Tienes: 1 comida, 3 huevos, 0 cartas</small></li>
+<li class="r2"><h3>Turno 5: robas una carta con la fila vacía</h3><p>No tienes aves en el humedal y aun así robas 1. Eliges el ave C: bosque, cuesta 1 semilla, caben 2 huevos, sin poder.</p><small>Tienes: 1 comida, 3 huevos, 1 carta</small></li>
+<li class="pl"><h3>Turno 6: juegas el ave C</h3><p>Es la segunda del bosque: pagas 1 huevo y 1 semilla.</p><small>Tienes: 0 comidas, 2 huevos, 0 cartas</small></li>
+<li class="r0"><h3>Turno 7: obtienes comida otra vez</h3><p>Ahora hay 2 aves en el bosque y tomas 2 dados. Activas A y ganas 1 semilla. Fueron 3 comidas en un turno.</p><small>Tienes: 3 comidas, 2 huevos, 0 cartas</small></li>
+<li class="r1"><h3>Turno 8: pones huevos</h3><p>Pones 2, pagas 1 comida y pones otro. Se acabaron tus cubos.</p><small>Terminas con: 2 comidas, 5 huevos, 3 aves jugadas</small></li></ol></section>
+
+<style>details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:13px 0;line-height:1.35}details p{padding-bottom:4px}#dudas .all{background:var(--f);color:#fff}</style>
+<section id="dudas"><h2>Preguntas frecuentes</h2><p class="lead">Toca una pregunta para ver la respuesta, o usa el buscador de arriba.</p><button class="all" id="all">Abrir todas</button><div id="faq"></div></section>
+
+<section id="consejos"><h2>Consejos y errores</h2><p class="lead">Para que la primera partida salga fluida.</p>
+<div class="b"><h3>Rondas 1 y 2: construye</h3><ul><li>Juega pronto aves baratas con poder marrón.</li><li>Procura tener algo en el bosque para que no te falte comida.</li><li>Pon algunos huevos: los necesitas desde la segunda ave de cada fila.</li></ul></div>
+<div class="b"><h3>Rondas 3 y 4: convierte en puntos</h3><ul><li>Un poder marrón nuevo ya se usará pocas veces; busca aves con más puntos.</li><li>En los últimos turnos, poner huevos suele ser seguro: cada uno vale 1 punto.</li><li>No juntes comida o cartas que no alcances a usar.</li></ul></div>
+<div class="b"><h3>Errores comunes</h3><ul><li>Creer que una fila vacía no se puede usar.</li><li>Activar toda la fila al jugar un ave.</li><li>Hacer el cambio opcional más de una vez por acción.</li><li>Rellenar la bandeja a mitad del turno.</li><li>Gastar comida almacenada sobre un ave.</li><li>Usar «2 comidas por 1» para algo distinto de jugar aves.</li><li>Olvidar los poderes rosas en turnos ajenos.</li></ul></div></section>
+
+<section id="glosario"><h2>Glosario</h2><p class="lead">Los nombres pueden variar un poco en tu edición.</p>
+<div class="b"><h3>Fila o hábitat</h3><p>Bosque, pradera o humedal. Cada uno va ligado a una acción.</p></div>
+<div class="b"><h3>Activar</h3><p>Recorrer una fila de derecha a izquierda usando sus poderes marrones.</p></div>
+<div class="b"><h3>Reserva</h3><p>Las fichas y huevos comunes en la mesa.</p></div>
+<div class="b"><h3>Comedero</h3><p>La torre con los dados de comida disponibles.</p></div>
+<div class="b"><h3>Bandeja</h3><p>Las 3 aves boca arriba que cualquiera puede robar.</p></div>
+<div class="b"><h3>Almacenar</h3><p>Dejar comida sobre un ave para que valga 1 punto.</p></div>
+<div class="b"><h3>Solapar</h3><p>Meter una carta debajo de un ave para que valga 1 punto.</p></div>
+<div class="b"><h3>Cambio opcional</h3><p>Pagar 1 recurso para ganar 1 más, si el espacio lo muestra.</p></div>
+<p style="margin-top:34px;color:var(--soft);font-size:15px">Guía no oficial del juego base, sin expansiones ni modo solitario. Cifras cotejadas con el <a href="https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Wingspan.pdf">reglamento en inglés</a>.</p></section>
+
+<style>.pn{display:flex;justify-content:space-between;gap:12px;margin-top:44px;flex-wrap:wrap}.pn a{background:var(--f);color:#fff;text-decoration:none;border-radius:8px;padding:12px 16px;font-weight:700}.hit{display:block;text-decoration:none;border-bottom:1px solid var(--line);padding:14px 0}.hit b{display:block;font-size:19px}.hit small{font-size:14px;color:var(--a);font-weight:700}.hit span{display:block;color:var(--soft)}</style>
+<div class="pn" id="pn"></div>
+</main></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const H=[['bosque','#2a6649'],['pradera','#e9a51f'],['humedal','#1b6592']],N=['plataforma','cuenco','cavidad','suelo'];
+const O=[...H.map((h,i)=>({t:'Aves en '+h[0],a:1,h:i})),...H.map((h,i)=>({t:'Huevos en '+h[0],e:1,h:i})),...N.map((n,i)=>({t:'Huevos en nidos de '+n,e:1,n:i})),...N.map((n,i)=>({t:'Aves con huevos y nido de '+n,a:1,e:1,n:i})),{t:'Grupos de 3 huevos, uno por hábitat',s:1},{t:'Total de aves',a:1}];
+const EST=' El nido de estrella también cuenta.';
+O.forEach(o=>{const h=o.h!=null&&H[o.h][0],n=o.n!=null&&N[o.n];
+[o.q,o.z,o.j]=o.s?['Un grupo es 1 huevo en el bosque, 1 en la pradera y 1 en el humedal. Tus grupos son los huevos de la fila que menos tenga.','Ningún huevo se usa en dos grupos. Si una fila no tiene huevos, tienes 0 grupos.','4 huevos en bosque, 2 en pradera y 3 en humedal son 2 grupos.']
+:h&&o.a?[`Cuenta las cartas de ave en tu fila de ${h}. Cada una vale 1.`,'No importa si tienen huevos. No cuentan las cartas solapadas debajo ni las de tu mano. Lo máximo es 5.',`3 aves en ${h}, una con 2 cartas solapadas: cuentas 3.`]
+:h?[`Suma todos los huevos que están sobre aves de tu fila de ${h}.`,'Cuentan los huevos, no las aves. No importa el tipo de nido.',`2 aves en ${h}, con 3 y 1 huevos: cuentas 4.`]
+:n&&o.a?[`Cuenta las aves con nido de ${n} que tengan al menos 1 huevo, en cualquier fila.${EST}`,'Cuentan las aves, no los huevos: una con 4 huevos vale 1. Una sin huevos vale 0.',`3 aves con nido de ${n}, con 4, 1 y 0 huevos: cuentas 2.`]
+:n?[`Suma todos los huevos sobre aves con nido de ${n}, en cualquier fila.${EST}`,'Cuentan los huevos, no las aves. Mira el símbolo de nido a la izquierda de cada carta.',`2 aves con nido de ${n}, con 4 y 1 huevos: cuentas 5.`]
+:['Cuenta todas las aves de tu tablero, en las tres filas.','No cuentan las cartas solapadas ni las de tu mano. No importa si tienen huevos.','3 en bosque, 2 en pradera y 1 en humedal: cuentas 6.']});
+const ave='<path d="M4 25Q9 11 23 11q3-9 10-7 7 3 4 10-3 15-17 16-9 0-16-5z" fill="#6b5a45"/><path d="M38 9l6 3-6 2z" fill="#352c22"/>',hue='<ellipse cx="12" cy="20" rx="9" ry="12" fill="#fff" stroke="#6b5a45" stroke-width="2"/>';
+const hab=c=>`<path d="M16 3l15 15-15 15L1 18z" fill="${c}"/>`;
+const nid=['<path d="M2 16h30M5 21h24M8 26h18" stroke="#6b5a45" stroke-width="4"/>','<path d="M2 14h30q-2 16-15 16T2 14z" fill="#6b5a45"/>','<circle cx="17" cy="18" r="14" fill="#6b5a45"/><circle cx="17" cy="18" r="6" fill="#f7f2e4"/>','<path d="M2 28q15-16 30 0z" fill="#6b5a45"/><circle cx="12" cy="17" r="3" fill="#6b5a45"/><circle cx="21" cy="15" r="3" fill="#6b5a45"/>'];
+function ico(o){let x=0,s='';const ad=(g,w)=>{s+=`<g transform="translate(${x})">${g}</g>`;x+=w+5};
+if(o.s)H.forEach(h=>ad(hue.replace('#6b5a45',h[1]).replace('"2"','"4"'),24));else{if(o.a)ad(ave,45);if(o.e)ad(hue,24);if(o.h!=null)ad(hab(H[o.h][1]),32);if(o.n!=null)ad(nid[o.n],34)}
+return `<svg viewBox="0 0 ${x-5} 36" aria-hidden="true">${s}</svg>`}
+const V=[[4,1,0],[5,2,1],[6,3,2],[7,4,3]],C=['#c8352b','#2563b8','#2f7d3b','#7a3f98','#8a5a10'],K='wingspan-tablero-1';
+const vac=()=>[0,1,2,3].map(()=>[null,null,null,null,null]);
+let S={l:'v',r:0,o:[null,null,null,null],c:vac(),p:['Jugador 1','Jugador 2']},hist=[];
+const ok=d=>d&&Array.isArray(d.p)&&Array.isArray(d.c)&&Array.isArray(d.o);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const ini=i=>esc(/^Jugador \d$/.test(S.p[i])?i+1:([...S.p[i].trim()][0]||i+1).toString().toUpperCase());
+const cubo=i=>`<span class="q" style="background:${C[i]}" title="${esc(S.p[i])}">${ini(i)}</span>`;
+// Devuelve por jugador: {cel: casilla, pts: puntos, emp: empate}
+function calc(r){const c=S.c[r].slice(0,S.p.length);
+if(S.l==='a')return c.map(v=>v==null?null:{cel:5-Math.min(5,v),pts:Math.min(5,v)});
+return c.map(v=>{if(v==null)return null;if(!v)return{cel:3,pts:0};const pos=c.filter(x=>x>v).length,n=c.filter(x=>x===v).length;let s=0;for(let k=pos;k<pos+n;k++)s+=V[r][k]||0;return{cel:Math.min(3,pos),pts:Math.floor(s/n),emp:n>1&&pos<3}})}
+function draw(){const v=S.l==='v',foc=document.activeElement?.id;
+$('ve').setAttribute('aria-pressed',v);$('az').setAttribute('aria-pressed',!v);
+$('bd').innerHTML=[0,1,2,3].map(r=>{const k=calc(r),cs=v?[...V[r],0]:[5,4,3,2,1,0],o=O[S.o[r]];
+return `<div class="rn ${r===S.r?'ac':''}" data-r="${r}"><button id="r${r}" aria-pressed="${r===S.r}">Ronda ${r+1}</button><div class="ob">${o?ico(o)+o.t:'Elige objetivo'}</div><div class="tk"><span>${v?'Mayoría':'1 punto por cada uno'}</span><div class="tr" style="--n:${cs.length};--p:${v?'#86b81f':'#63c3c6'}">${cs.map((x,i)=>`<div class="c" style="--m:${95-i*(v?24:15)}%"><b>${x}</b><small>${v?['1.º','2.º','3.º','&nbsp;'][i]:i?'&nbsp;':'máx.'}</small><div class="cu">${k.map((z,p)=>z&&z.cel===i?cubo(p):'').join('')}</div></div>`).join('')}</div></div></div>`}).join('');
+const r=S.r,k=calc(r);
+$('ct').innerHTML=`<h2>Cuenta la ronda ${r+1}</h2><select id="ob" aria-label="Objetivo de la ronda ${r+1}"><option value="">Elige el objetivo</option>${O.map((o,i)=>`<option value="${i}" ${S.o[r]===i?'selected':''}>${o.t}</option>`).join('')}</select>${O[S.o[r]]?`<div class="qc"><p><b>Qué cuentas:</b> ${O[S.o[r]].q}</p><p><b>Ojo:</b> ${O[S.o[r]].z}</p><p><b>Ejemplo:</b> ${O[S.o[r]].j}</p></div>`:''}<p style="margin:12px 0">${v?'Anota cuántos tiene cada quien. Los lugares y empates se calculan solos.':'Anota cuántos tiene cada quien. Se gana 1 punto por cada uno, máximo 5.'}</p>${S.p.map((n,p)=>`<div class="jl">${cubo(p)}<span class="n">${esc(n)}</span><div class="st"><button id="a${p}" data-p="${p}" data-d="-1" aria-label="Quitar uno a ${esc(n)}" ${S.c[r][p]===0?'disabled':''}>−</button><output>${S.c[r][p]??'–'}</output><button id="b${p}" data-p="${p}" data-d="1" aria-label="Sumar uno a ${esc(n)}">+</button></div><span class="pt">${k[p]?k[p].pts+' pt'+(k[p].emp?'<br><small>empate</small>':''):''}</span></div>`).join('')}<div class="bt">${S.c[r].slice(0,S.p.length).some(x=>x==null)?'<button class="o" id="ce">Poner 0 a los que faltan</button>':''}${r<3?`<button id="sg">Ir a la ronda ${r+2}</button>`:''}</div>`;
+const t=S.p.map((n,p)=>({n,p,d:[0,1,2,3].map(r=>calc(r)[p]?.pts)})).map(x=>({...x,s:x.d.reduce((a,b)=>a+(b||0),0)})).sort((a,b)=>b.s-a.s);
+$('to').innerHTML=t.map(x=>`<div class="jl">${cubo(x.p)}<span class="n">${esc(x.n)}<br><span class="dt">Rondas: ${x.d.map(y=>y??'–').join(' · ')}</span></span><span class="tt">${x.s}</span></div>`).join('');
+$('mas').disabled=S.p.length>4;$('un').disabled=!hist.length;
+if(foc){const f=$(foc);f&&(f.disabled?$(foc.replace('a','b')):f)?.focus({preventScroll:true})}}
+function jug(){$('ju').innerHTML=S.p.map((n,i)=>`<div class="jl"><span class="q" style="background:${C[i]}">${i+1}</span><input class="nm" id="n${i}" maxlength="18" value="${esc(n)}" aria-label="Nombre del jugador ${i+1}">${S.p.length>1?`<button class="x" id="x${i}" data-x="${i}" aria-label="Quitar a ${esc(n)}">×</button>`:''}</div>`).join('')}
+function ch(f,j){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();f();save();draw();if(j)jug()}
+$('ve').onclick=()=>ch(()=>S.l='v');$('az').onclick=()=>ch(()=>S.l='a');
+$('bd').onclick=e=>{const d=e.target.closest('.rn');if(!d)return;S.r=+d.dataset.r;save();draw();if(e.target.closest('.ob'))$('ob').focus();if(innerWidth<861)$('ct').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+$('ct').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='sg'){S.r++;save();return draw()}
+if(b.id==='ce')return ch(()=>S.p.forEach((_,p)=>S.c[S.r][p]??=0));
+ch(()=>{const p=+b.dataset.p;S.c[S.r][p]=Math.max(0,(S.c[S.r][p]||0)+ +b.dataset.d)})};
+$('ct').onchange=e=>{if(e.target.id==='ob')ch(()=>S.o[S.r]=e.target.value===''?null:+e.target.value)};
+$('ju').oninput=e=>{S.p[+e.target.id.slice(1)]=e.target.value;save();draw()};
+$('ju').onclick=e=>{const b=e.target.closest('[data-x]');if(b)ch(()=>{const i=+b.dataset.x;S.p.splice(i,1);S.c.forEach(c=>{c.splice(i,1);c.push(null)})},1)};
+$('mas').onclick=()=>ch(()=>S.p.push('Jugador '+(S.p.length+1)),1);
+$('al').onclick=()=>ch(()=>{const a=O.map((_,i)=>i);S.o=S.o.map(()=>a.splice(Math.floor(Math.random()*a.length),1)[0])});
+$('un').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());save();draw();jug()}};
+$('nu').onclick=()=>$('cf').hidden=false;$('no').onclick=()=>$('cf').hidden=true;
+$('si').onclick=()=>{$('cf').hidden=true;ch(()=>{S.o=[null,null,null,null];S.c=vac();S.r=0})};
+const start=d=>{if(!ok(d))try{d=JSON.parse(localStorage.getItem(K))}catch{}if(ok(d))S=d;draw();jug()};
+start();
+$('los').innerHTML=O.map(o=>`<div class="b">${ico(o)}<h3>${o.t}</h3><p>${o.q}</p><p><b>Ojo:</b> ${o.z}</p><p><b>Ejemplo:</b> ${o.j}</p></div>`).join('');
+}</script>
+<script>{
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const F=[['Filas y aves',[
+['¿Necesito aves en una fila para usar su acción?','No. Con la fila vacía ganas 1 comida, 2 huevos o 1 carta. Las aves aumentan esa cantidad y agregan poderes.'],
+['¿Entonces puedo poner huevos sin tener aves?','No te serviría. Los huevos van sobre aves, así que necesitas al menos una. Puede estar en cualquier fila, no tiene que ser la pradera.'],
+['¿Puedo poner cualquier ave en cualquier fila?','No. Solo en los hábitats que muestra su carta. Si muestra varios, eliges uno.'],
+['¿Puedo mover o quitar un ave ya jugada?','Normalmente no. Se queda en su lugar, salvo que un poder diga otra cosa.'],
+['¿Qué pasa si una fila ya tiene 5 aves?','Ya no caben más ahí. Al usar esa fila, tu cubo va en el borde derecho: 3 comidas, 4 huevos o 3 cartas, con cambio opcional.'],
+['¿Debo llenar primero una fila completa?','No. Puedes jugar aves en la fila que quieras, siempre en su espacio libre más a la izquierda.']]],
+['Turnos y cubos',[
+['¿Puedo hacer la misma acción varias veces seguidas?','Sí, sin límite.'],
+['¿Puedo jugar dos aves en un turno?','No, salvo que un poder te lo permita.'],
+['¿El cubo tapa o bloquea la acción?','No. Al final del turno queda en el extremo izquierdo y puedes volver a usar esa fila en tu siguiente turno.'],
+['¿Los demás pueden bloquear mis acciones?','No. Cada quien usa su propio tablero. Lo que sí comparten son el comedero, la bandeja y los objetivos.']]],
+['Comida',[
+['¿Puedo elegir cualquier comida?','Solo entre los dados que siguen en el comedero. Si un poder dice «de la reserva», no necesitas dado.'],
+['No hay la comida que necesito, ¿qué hago?','Puedes tomar otra y usar 2 comidas cualesquiera como si fueran 1 al jugar un ave. Si todos los dados muestran la misma cara, puedes relanzarlos antes de tomar.'],
+['¿Se relanzan los dados en cada turno?','No. Solo cuando el comedero queda vacío, o si decides hacerlo porque todos muestran la misma cara.'],
+['Si me toca el comedero vacío, ¿me quedo con los 5 dados?','No. Lanzas los 5 para rellenarlo y tomas solo los que te corresponden: 1 si es un poder que da un dado a cada quien, o los que marque tu espacio del bosque.'],
+['¿La cara doble da 2 comidas?','No. Da 1: invertebrado o semilla, la que elijas.'],
+['¿Puedo usar 2 comidas por 1 para poner un huevo extra?','No hace falta: ese cambio acepta 1 comida de cualquier tipo.']]],
+['Huevos',[
+['¿De qué ave quito los huevos para pagar?','De la que quieras, en cualquier fila. Si pagas 2, pueden ser de aves distintas.'],
+['¿Los huevos que pago cuentan como puntos?','No. Regresan a la reserva. Solo valen los que quedan sobre tus aves al final.'],
+['¿Importa el color de los huevos?','No, es solo decoración.'],
+['Al jugar un ave, ¿ya viene con huevos?','No. Los huevitos de la carta indican su límite. Llega vacía, salvo que un poder diga lo contrario.']]],
+['Cartas y poderes',[
+['¿Puedo ver una carta del mazo antes de tomar la siguiente?','Sí, puedes robarlas de una en una y decidir. La bandeja se rellena hasta el final del turno.'],
+['¿Un ave recién jugada activa su poder marrón?','No. Lo usarás la próxima vez que hagas la acción de esa fila.'],
+['Si mi poder da algo a todos, ¿los demás usan cubos?','No. Solo tú usaste el tuyo para la acción. Los demás reciben el beneficio gratis y no activan sus aves.'],
+['¿Estoy obligado a usar los poderes?','No. Todos son opcionales.'],
+['¿El poder rosa funciona en mi turno?','No. Funciona en turnos de otras personas, máximo una vez entre los tuyos.'],
+['¿Puedo gastar comida almacenada?','No. Se queda sobre el ave y vale 1 punto.'],
+['¿Las cartas solapadas cuentan como aves?','No cuentan para objetivos ni bonificaciones de aves jugadas. Cada una vale 1 punto.']]],
+['Rondas y puntos',[
+['¿Pierdo mis cosas al terminar una ronda?','No. Conservas aves, huevos, comida y cartas. Solo recoges los cubos.'],
+['¿Gasto los huevos que cuento en un objetivo?','No. Solo los cuentas.'],
+['¿Una ave con nido de estrella cuenta para cualquier nido?','Sí. Es comodín en objetivos, bonificaciones y poderes que piden un tipo de nido.'],
+['¿Las cartas de mi mano valen puntos?','No. Tampoco la comida suelta, que solo desempata.'],
+['¿Se puntúa el objetivo de la ronda 4?','Sí. Primero ese objetivo y luego la puntuación final.']]]];
+$('faq').innerHTML=F.map(([t,l])=>`<div style="margin-top:30px"><h3>${t}</h3>${l.map(([q,a])=>`<details class="d"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`).join('');
+const det=all('#faq details');det[0].open=true;
+$('all').onclick=()=>{const o=det.some(d=>!d.open);det.forEach(d=>d.open=o);$('all').textContent=o?'Cerrar todas':'Abrir todas'};
+
+const R=[{n:'Bosque: comida',u:['comida','comidas'],a:1,c:'descartar 1 carta para ganar 1 comida más'},{n:'Pradera: huevos',u:['huevo','huevos'],a:2,c:'pagar 1 comida para poner 1 huevo más'},{n:'Humedal: cartas',u:['carta','cartas'],a:1,c:'descartar 1 huevo para robar 1 carta más'}];
+const cost=['0 huevos','1 huevo','1 huevo','2 huevos','2 huevos'],col=['#d9652e','#3f7fb5','#8a5a9c','#b5892b','#4f8a5b'],I=[0,1,2,3,4,5];
+const D=[['Puntos de tus aves',38],['Cartas de bonificación',5],['Objetivos de ronda',12],['Huevos en tus aves',14],['Comida almacenada',3],['Cartas solapadas',4]];
+let st={n:[0,0,0],v:D.map(d=>d[1])},tm;
+const bird=c=>`<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 24L1 34l8-1 8-6z" fill="#4a3a2c"/><path d="M7 26Q12 11 27 11q3-9 11-7 7 3 4 11-3 17-19 18-10 0-16-7z" fill="${c}"/><path d="M11 25q4-9 17-9-3 11-17 9z" fill="#0004"/><path d="M42 9l6 3-6 2z" fill="#33302a"/><circle cx="37" cy="9" r="1.7" fill="#14241d"/><path d="M22 33v6M27 32v7" stroke="#33302a" stroke-width="2"/></svg>`;
+const amt=(r,i)=>R[r].a+(i>>1),save=()=>window.claude?.hot?.snapshot?.(()=>st);
+all('.six').forEach(e=>{const k=+e.dataset.r;e.innerHTML=`<div class="slots">${I.map(i=>`<div class="s"><small>${i} ${i===1?'ave':'aves'}</small><strong>${amt(k,i)}</strong>${i%2?'+1':'&nbsp;'}</div>`).join('')}</div>`});
+function mat(){$('mat').innerHTML=R.map((r,k)=>`<div class="row r${k}"><div class="top"><b>${r.n}</b><button id="m${k}" data-k="${k}" data-d="-1" aria-label="Quitar ave de ${r.n}" ${st.n[k]?'':'disabled'}>Quitar</button><button id="p${k}" data-k="${k}" data-d="1" aria-label="Agregar ave a ${r.n}" ${st.n[k]<5?'':'disabled'}>Agregar ave</button><button id="u${k}" class="use" data-k="${k}" data-d="0" aria-label="Usar ${r.n}">Usar fila</button></div><div class="slots">${I.map(i=>i<st.n[k]?`<div class="s bird" id="s${k}${i}">${bird(col[(i+k*2)%5])}</div>`:`<div class="s ${i===st.n[k]?'now':''}"><strong>${amt(k,i)}</strong>${i%2?'+1':''}</div>`).join('')}</div></div>`).join('')}
+function use(k){const n=st.n[k],q=amt(k,n),none=k===1&&!st.n.some(x=>x);
+$('msg').innerHTML=`<b>${R[k].n}, con ${n} ${n===1?'ave':'aves'} en la fila.</b> ${none?'Podrías poner 2 huevos, pero no tienes ninguna ave en tu tablero donde ponerlos. Agrega una en cualquier fila.':`Ganas ${q} ${R[k].u[q===1?0:1]}${n%2?`. Además, puedes ${R[k].c}`:''}. ${n?'Después activas los poderes marrones de esta fila, de derecha a izquierda.':'La fila está vacía y aun así funciona.'}`}`;
+let i=n;clearInterval(tm);all('.on').forEach(e=>e.classList.remove('on'));
+tm=setInterval(()=>{$('s'+k+i)?.classList.remove('on');i--;if(i<0)return clearInterval(tm);$('s'+k+i)?.classList.add('on')},480)}
+$('mat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,d=+b.dataset.d;
+if(!d)return use(k);clearInterval(tm);const o=st.n[k];st.n[k]=Math.max(0,Math.min(5,o+d));mat();const f=$(b.id);(f.disabled?$('u'+k):f).focus({preventScroll:true});save();
+if(d>0)$('msg').innerHTML=`<b>Juegas un ave en la columna ${o+1}.</b> Cuesta ${cost[o]} más la comida de la carta. Tu cubo empezará un espacio más a la derecha en esta fila.`;else use(k)};
+function tot(){$('tot').textContent=st.v.reduce((a,b)=>a+b,0)}
+function calc(){$('calc').innerHTML=D.map((d,i)=>`<label for="c${i}">${d[0]}<input id="c${i}" type="number" inputmode="numeric" min="0" value="${+st.v[i]||0}"></label>`).join('');tot()}
+$('calc').oninput=e=>{st.v[+e.target.id.slice(1)]=Math.max(0,Math.floor(+e.target.value)||0);tot();save()};
+$('clr').onclick=()=>{st.v=D.map(()=>0);calc();save()};
+$('rd').innerHTML=[8,7,6,5].map((n,i)=>`<div><b>Ronda ${i+1}</b><i>${'<u></u>'.repeat(n)+'<u class="x"></u>'.repeat(8-n)}</i><strong>${n}</strong></div>`).join('');
+
+const L=all('nav a'),ids=L.map(a=>a.hash.slice(1)),name=i=>L[i].textContent;
+const menu=o=>{$('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);$('mb').textContent=o?'Cerrar':'Menú'};
+$('mb').onclick=()=>menu(!$('nav').classList.contains('open'));
+addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+function show(){let i=ids.indexOf(location.hash.slice(1));if(i<0)i=0;
+ids.forEach((d,j)=>{$(d).hidden=j!==i;j===i?L[j].setAttribute('aria-current','page'):L[j].removeAttribute('aria-current')});
+$('res').hidden=true;$('pn').hidden=false;if(/^(hab|pod)/.test(ids[i]))$('sub').open=true;
+$('pn').innerHTML=(i?`<a href="#${ids[i-1]}">Anterior: ${name(i-1)}</a>`:'<span></span>')+(i<ids.length-1?`<a href="#${ids[i+1]}">Siguiente: ${name(i+1)}</a>`:'')}
+const go=()=>{$('q').value='';menu(false);show();scrollTo(0,0)};
+addEventListener('hashchange',go);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!a.dataset.h&&a.hash===location.hash)go()});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const stop=new Set('de la el los las un una en a que y o para con se me mi por si es puedo como cuando hay'.split(' '));
+const ix=all('section .b, section .d, .ex li').filter(e=>e.querySelector('h3,summary')&&!e.matches('.sc')).map(e=>{const h=e.querySelector('h3,summary').textContent,p=[...e.querySelectorAll('p,li,td,small')].map(x=>x.textContent).join(' ');return{e,h,p,s:e.closest('section').id,H:norm(h),T:norm(h+' '+p)}});
+$('q').oninput=()=>{const v=norm($('q').value).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w&&!stop.has(w)).map(w=>w.length>4?w.replace(/(es|s)$/,''):w);
+if(!v.length)return show();menu(false);
+const r=ix.map((x,i)=>({x,i,k:v.every(w=>x.T.includes(w))?1+v.filter(w=>x.H.includes(w)).length*3+(x.s==='dudas'):0})).filter(o=>o.k).sort((a,b)=>b.k-a.k);
+ids.forEach(d=>$(d).hidden=true);$('pn').hidden=true;$('res').hidden=false;
+$('res').innerHTML=`<h2>${r.length?r.length+(r.length===1?' resultado':' resultados'):'Sin resultados'}</h2>`+(r.length?'':'<p>Prueba con una sola palabra, como «huevos», «dados» o «empate».</p>')+r.map(({x,i})=>`<a class="hit" data-h="${i}" href="#${x.s}"><small>${name(ids.indexOf(x.s))}</small><b>${x.h}</b><span>${x.p.length>170?x.p.slice(0,170).replace(/\s\S*$/,'')+'…':x.p}</span></a>`).join('');scrollTo(0,0)};
+$('res').onclick=e=>{const a=e.target.closest('.hit');if(!a)return;e.preventDefault();const x=ix[a.dataset.h];
+history.replaceState(null,'','#'+x.s);go();if(x.e.tagName==='DETAILS')x.e.open=true;x.e.scrollIntoView()};
+const start=d=>{if(d?.n&&d?.v)st=d;mat();calc();use(0);show()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script>
+</body></html>
