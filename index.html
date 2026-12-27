@@ -27,7 +27,7 @@ a{color:inherit}button,input{font:inherit}button{min-height:44px;cursor:pointer;
 #tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}#tabs a:hover{background:#24573f}#tabs [aria-current]{background:var(--g)!important;color:#2b1f00}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips a{display:inline-flex;align-items:center;min-height:42px;padding:6px 15px;border-radius:21px;text-decoration:none;font-weight:700;font-size:16px;line-height:1.15;border:2px solid var(--k,var(--f));color:var(--ink)}.chips a[aria-current]{background:var(--k,var(--f));color:var(--kt,#fff)}
 .chips.s2{padding-left:14px;border-left:4px solid #c4783a}.chips.s2 a{--k:#a85f22;font-size:15px;min-height:40px}
-main{max-width:1080px;margin:auto;padding:22px 16px 60px;min-height:80vh}main section{margin-top:24px}main #inicio{margin-top:4px}
+main{max-width:1080px;margin:auto;padding:22px 16px 60px;min-height:80vh}main section{margin-top:24px}main #inicio{margin-top:4px}main .caja section{margin-top:0}main .caja .fin{margin-top:18px!important}#tabs a{text-align:center}
 @media(max-width:700px){#tabs{position:fixed;inset:auto 0 0;background:var(--f);padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));gap:2px;box-shadow:0 -3px 12px #0005}#tabs a{flex-direction:column;gap:3px;font-size:13px;min-height:54px;padding:4px 0}main{padding-bottom:120px}.bar h1{font-size:21px}html{scroll-padding-top:120px}}
 @media(min-width:701px){html{scroll-padding-top:130px}}
 </style>
@@ -51,7 +51,7 @@ main{max-width:1080px;margin:auto;padding:22px 16px 60px;min-height:80vh}main se
 <a class="m2" href="#huevos"><span><b>Poner huevos</b><small>Pradera: ponerlos sobre mis aves</small></span><svg viewBox="0 0 330 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M20 104q120-60 310-34v34z" fill="#d99a1c"/><path d="M170 76h112q-6 34-56 34t-56-34z" fill="#7a4d24"/><g fill="#fffdf4"><ellipse cx="200" cy="62" rx="16" ry="21"/><ellipse cx="252" cy="62" rx="16" ry="21"/></g><ellipse cx="226" cy="57" rx="17" ry="23" fill="#cfe3e6"/><path d="M166 76h120v9H166z" fill="#5e3917"/></svg></a>
 <a class="m3" href="#robar"><span><b>Robar cartas</b><small>Humedal: conseguir más aves</small></span><svg viewBox="0 0 330 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M30 70q25-12 50 0t50 0 50 0 50 0 50 0 60 0v40H30z" fill="#3d90c2"/><g stroke="#fff" stroke-width="3"><rect x="176" y="22" width="48" height="66" rx="6" fill="#8fc6c4" transform="rotate(-8 200 55)"/><rect x="210" y="18" width="48" height="66" rx="6" fill="#a9d6cf"/><rect x="246" y="22" width="48" height="66" rx="6" fill="#8fc6c4" transform="rotate(8 270 55)"/></g><path d="M30 88q25-12 50 0t50 0 50 0 50 0 50 0 60 0v20H30z" fill="#124d73"/></svg></a></div>
 <h3>¿No sabes qué acción elegir? Dime qué te falta</h3><div class="need" id="need"></div><div id="nr" aria-live="polite"></div>
-<h3>¿Qué está pasando en la partida?</h3><div class="go"><a href="#tablero"><b>Terminó la ronda</b>Marca el objetivo en el tablero</a><a href="#losetas"><b>No entiendo la loseta</b>Mira qué cuenta cada una</a><a href="#puntos"><b>Terminó la partida</b>Suma los puntos con la calculadora</a><a href="#dudas"><b>Hay una discusión</b>Revisa las preguntas frecuentes</a></div>
+<h3>¿Qué está pasando en la partida?</h3><div class="go"><a href="#tablero"><b>Terminó la ronda</b>Marca el objetivo en el tablero</a><a href="#losetas"><b>No entiendo la loseta</b>Mira qué cuenta cada una</a><a href="#puntos"><b>Terminó la partida</b>Suma los puntos de cada persona</a><a href="#dudas"><b>Hay una discusión</b>Revisa las preguntas frecuentes</a></div>
 <h3>¿Qué dice la franja de tu carta?</h3><div class="go"><a class="pw" href="#poderes" data-to="pw-m"><i style="background:#d48a4c"></i>Marrón: al activarla</a><a class="pw" href="#poderes" data-to="pw-s"><i style="background:#fff"></i>Sin color: al jugarla</a><a class="pw" href="#poderes" data-to="pw-r"><i style="background:#f2a3b8"></i>Rosa: entre turnos</a><a class="pw" href="#poderes" data-to="pw-c"><i style="background:#d48a4c">☠</i>Calavera: depredador</a><a class="pw" href="#hab-todos"><i style="background:#2a6649;color:#fff">+1</i>Todos ganan algo</a></div>
 <h3>¿Es tu primera partida?</h3><p style="margin:0">Sigue estos 5 pasos. <span id="pp"></span></p><ol class="path" id="path"></ol></section>
 
@@ -198,7 +198,15 @@ main{max-width:1080px;margin:auto;padding:22px 16px 60px;min-height:80vh}main se
 <div class="b"><h3>Mover el ave a otro hábitat</h3><p>Solo si está a la derecha de todas las demás en su fila. Pasa al espacio libre más a la izquierda de la otra fila, con sus huevos y cartas.</p></div>
 <div class="b"><h3>Cazar cuando otra persona hace algo</h3><p>Es un poder rosa. Por ejemplo, ganas comida cuando el depredador de otra persona tiene éxito. No usas cubo y funciona máximo una vez entre tus turnos.</p></div></section>
 
-<style>.caja{container-type:inline-size;color-scheme:light;--mesa:#12393d;--carta:#efe8d6;--ink:#352c22;background:var(--mesa);color:#fff;border-radius:16px;padding:14px;margin-top:22px;font-size:16px;line-height:1.45;
+<style>.caja{container-type:inline-size;
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0b2629;border-radius:12px;padding:5px;margin-bottom:14px}.modo a{display:grid;place-items:center;text-align:center;min-height:50px;border-radius:9px;text-decoration:none;font-weight:700;font-size:18px;line-height:1.15;padding:4px 8px}.modo [aria-current]{background:var(--g);color:#2b1f00}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pk button{display:flex;align-items:center;gap:8px;background:#2b5155;color:#fff;border:2px solid transparent;max-width:100%}.pk button span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk [aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--g)}.pk b{font-size:19px}
+.tp{display:flex;align-items:center;justify-content:space-between;gap:12px}.tp h2{overflow-wrap:anywhere}.tp output{font:700 46px/1 "Cabin Condensed","Arial Narrow",sans-serif;color:var(--g)}
+.ca{border-top:1px solid #2b5155;padding:13px 0}.ca .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700;font-size:18px;line-height:1.25}.ca .h output{font-size:26px;color:var(--g);line-height:1}.ca small{display:block;color:#c5dcdc;font-size:14px;margin:2px 0 8px}
+.ad{display:flex;gap:8px}.ad input{flex:1;height:46px;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:0 12px;font-size:18px;font-weight:700}.ad input::placeholder{color:#77706a;font-weight:400}.ad button{min-width:104px}.ad .ls{background:var(--g)}
+.ks{display:flex;flex-wrap:wrap;gap:6px}.ks button{background:#2b5155;color:#fff;min-height:40px;padding:4px 11px;margin-top:8px}.ks button::after{content:" ×";color:#b9d2d3}
+.rk{display:flex;align-items:center;gap:10px;width:100%;background:none;color:#fff;text-align:left;border-top:1px solid #2b5155;border-radius:0;padding:10px 0}.rk .n{flex:1;line-height:1.3;overflow-wrap:anywhere}.rk .n small{display:block;font-weight:400;color:#c5dcdc;font-size:14px}.fin{margin:18px 0 0!important}.ln{display:inline-grid;place-items:center;min-height:44px;padding:6px 14px;border-radius:8px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+color-scheme:light;--mesa:#12393d;--carta:#efe8d6;--ink:#352c22;background:var(--mesa);color:#fff;border-radius:16px;padding:14px;margin-top:22px;font-size:16px;line-height:1.45;
 button{background:#fff;color:var(--ink)}button:disabled{opacity:.4;cursor:default}h2{font-size:23px}
 .lado{width:fit-content;max-width:100%;margin-bottom:14px}.qc{background:#fff8e6;color:var(--ink);border-radius:10px;padding:12px 14px;margin-top:10px}.pz .qc p{color:var(--ink);margin:0 0 6px}.pz .qc p:last-child{margin:0}
 
@@ -225,14 +233,19 @@ select,.nm{width:100%;height:46px;border:0;border-radius:8px;background:#fff;col
 .dt{color:#c5dcdc;font-size:14px}
 @container(max-width:480px){.jl:has(.st){flex-wrap:wrap}.jl:has(.st) .n{flex:1 0 70%}.jl .st{margin-left:38px;flex:1 0 140px}}}
 .los{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.los .b{margin:0;border:2px solid var(--line);border-radius:12px;padding:16px}.los svg{height:42px;max-width:100%;display:block;margin-bottom:10px;background:#f7f2e4;border-radius:8px;padding:5px 8px;width:auto}.los p{margin-bottom:7px}</style>
-<section id="tablero"><h2>Tablero de objetivos</h2><p class="lead">Úsalo en lugar del de cartón. Anotas cuántos tiene cada quien y los cubos se colocan solos.</p>
-<div class="caja"><div class="lado" role="group" aria-label="Lado del tablero"><button id="ve">Verde: mayoría</button><button id="az">Azul: 1 por cada</button></div><div class="g2"><div><div class="bd" id="bd"></div>
-<div class="bt"><button class="o" id="un">Deshacer</button><button class="o" id="al">Objetivos al azar</button><button class="o" id="nu">Nueva partida</button></div>
-<div id="cf" class="pz" hidden style="margin-top:12px"><p>Se borran los conteos y objetivos. Los nombres se quedan.</p><div class="bt"><button id="si">Sí, empezar de cero</button><button class="o" id="no">Cancelar</button></div></div></div>
+<section id="tablero"><h2>Tablero y puntos</h2><p class="lead">Marca los objetivos de cada ronda y suma los puntos de cada persona en el mismo lugar.</p>
+<div class="caja" id="caja"><nav class="modo" aria-label="Tablero o puntos"><a href="#tablero" id="mt">Objetivos de ronda</a><a href="#puntos" id="mu">Puntos por persona</a></nav>
+<div id="mo"><div class="lado" role="group" aria-label="Lado del tablero"><button id="ve">Verde: mayoría</button><button id="az">Azul: 1 por cada</button></div><div class="g2"><div><div class="bd" id="bd"></div>
+<div class="bt"><button class="o" id="un">Deshacer</button><button class="o" id="al">Objetivos al azar</button></div>
+</div>
 <div><section class="pz" id="ct" aria-label="Contar la ronda"></section>
 <section class="pz"><h2>Total de objetivos</h2><div id="to"></div></section>
-<section class="pz"><h2>Jugadores</h2><div id="ju"></div><div class="bt"><button id="mas">Agregar jugador</button></div></section></div></div></div>
-<div class="b"><h3>Cómo usar este tablero</h3><ol><li>Escribe los nombres y agrega jugadores, hasta 5.</li><li>Elige el lado, verde o azul. Úsenlo toda la partida.</li><li>Toca cada ronda y elige la loseta que les salió, o usa «Objetivos al azar».</li><li>Cuando todos gasten sus cubos, toca la ronda y anota con «+» cuántos tiene cada quien.</li><li>Pon 0 a quien no tenga ninguno. Un guion significa que falta contarlo.</li><li>Al final, suma tu total de objetivos en la <a href="#puntos">calculadora</a>.</li></ol><p>La partida se guarda en este navegador. Si te equivocas, usa «Deshacer».</p></div>
+</div></div></div>
+<div id="mp" hidden><div class="pk" id="pk" role="group" aria-label="Elige a quién sumar"></div>
+<div class="g2"><section class="pz" aria-label="Puntos de la persona elegida"><div class="tp"><h2 id="qn"></h2><output id="qt"></output></div><p>Escribe un número y toca «Sumar», o varios juntos: 4+3+2. Toca un número ya sumado para quitarlo.</p><div id="cats"></div></section>
+<section class="pz"><h2>Cómo van</h2><div id="rk" aria-live="polite"></div></section></div></div>
+<section class="pz fin"><h2>Jugadores</h2><div id="ju"></div><div class="bt"><button id="mas">Agregar jugador</button><button class="o" id="nu">Nueva partida</button></div><div id="cf" class="pz" hidden style="margin-top:12px"><p>Se borran los objetivos, los conteos y los puntos de todos. Los nombres se quedan.</p><div class="bt"><button id="si">Sí, empezar de cero</button><button class="o" id="no">Cancelar</button></div></div></section></div>
+<div class="b"><h3>Cómo usar este tablero</h3><ol><li>Escribe los nombres y agrega jugadores, hasta 5.</li><li>Elige el lado, verde o azul. Úsenlo toda la partida.</li><li>Toca cada ronda y elige la loseta que les salió, o usa «Objetivos al azar».</li><li>Cuando todos gasten sus cubos, toca la ronda y anota con «+» cuántos tiene cada quien.</li><li>Pon 0 a quien no tenga ninguno. Un guion significa que falta contarlo.</li><li>Al final, abre <a href="#puntos">Puntos por persona</a>. Los objetivos ya aparecen sumados.</li></ol><p>La partida se guarda en este navegador. Si te equivocas, usa «Deshacer».</p></div>
 <div class="b"><h3>¿Anoto puntos o cantidades?</h3><p><b>Cantidades.</b> Si tienes 7 huevos en el bosque, anotas 7. El tablero los convierte: en el azul serían 5 puntos, que es el máximo; en el verde depende de cuántos tengan los demás.</p></div>
 <div class="b"><h3>¿También uso los cubos de verdad?</h3><p>Sí, para tus turnos. Al cerrar cada ronda aparta 1 cubo de los tuyos, como si lo dejaras en el tablero de cartón. Así juegas 8, 7, 6 y 5 turnos.</p></div></section>
 
@@ -258,11 +271,9 @@ select,.nm{width:100%;height:46px;border:0;border-radius:8px;background:#fff;col
 <div class="b"><h3>Qué aves cuentan</h3><p>Las que jugaste en tu tablero. No cuentan las de tu mano ni las solapadas. Una misma ave puede servir para varias bonificaciones.</p></div>
 <div class="b"><h3>Cómo conseguir más</h3><p>Empiezas con 1. Algunas aves te permiten robar otras: por ejemplo, tomar 2 y conservar 1.</p></div></section>
 
-<style>.sc{background:var(--f);color:#fff;border-radius:14px;padding:22px}.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 34px;margin-bottom:20px}.calc label{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #4c7763;padding-bottom:10px;line-height:1.3}.calc input{width:84px;height:46px;flex:none;border:0;border-radius:8px;background:#fff;color:#14241d;font-size:20px;font-weight:700;text-align:center}.tot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.tot output{font:900 52px/1 Overlock,Cabin,sans-serif;color:var(--g)}.tot button{background:#fff;color:#14241d}</style>
-<section id="puntos"><h2>Puntuación final</h2><p class="lead">Al cerrar la ronda 4 sumas seis cosas.</p>
-<div class="b"><h3>Qué suma</h3><ol><li>Los puntos impresos en tus aves jugadas.</li><li>Tus cartas de bonificación.</li><li>Los objetivos de las 4 rondas (<a href="#tablero">tablero</a>).</li><li>1 punto por cada huevo en tus aves.</li><li>1 punto por cada comida almacenada sobre aves.</li><li>1 punto por cada carta solapada.</li></ol></div>
+<section id="puntos"><h2>Tablero y puntos</h2><p class="lead">Elige a una persona y ve sumando cada tipo de punto. El total se calcula solo.</p>
+<div class="b"><h3>Cómo sumar los puntos</h3><ol><li>Elige a la persona.</li><li>En «Puntos de tus aves», escribe el valor de cada ave y toca «Sumar». También puedes escribir todo junto: 4+3+2.</li><li>Haz lo mismo con cada tipo. Huevos, comida almacenada y cartas solapadas valen 1 punto cada uno, así que anotas cuántos tienes.</li><li>Los objetivos llegan del tablero. Si usaron el de cartón, escríbelos a mano.</li></ol></div>
 <div class="b"><h3>Qué no suma</h3><p>Las cartas en tu mano y la comida suelta junto a tu tablero. Esa comida solo sirve para desempatar.</p></div>
-<div class="b sc"><h3>Calculadora</h3><p>Los números son un ejemplo; escribe los tuyos.</p><div class="calc" id="calc"></div><div class="tot"><span>Tu total</span><output id="tot"></output><button id="clr">Poner en cero</button></div></div>
 <div class="b"><h3>Empate en el total</h3><p>Gana quien tenga más comida sin usar. Si siguen iguales, comparten la victoria.</p></div></section>
 
 <style>.ex{list-style:none;padding:0;display:grid;gap:12px}.ex li{max-width:none;margin:0;border-radius:12px;padding:16px 18px}.ex h3{margin-bottom:4px}.ex p{margin-bottom:6px}.ex small{font-size:15px;font-weight:700}.pl{background:#6b2f63;color:#fff}</style>
@@ -321,8 +332,11 @@ if(o.s)H.forEach(h=>ad(hue.replace('#6b5a45',h[1]).replace('"2"','"4"'),24));els
 return `<svg viewBox="0 0 ${x-5} 36" aria-hidden="true">${s}</svg>`}
 const V=[[4,1,0],[5,2,1],[6,3,2],[7,4,3]],C=['#c8352b','#2563b8','#2f7d3b','#7a3f98','#8a5a10'],K='wingspan-tablero-1';
 const vac=()=>[0,1,2,3].map(()=>[null,null,null,null,null]);
-let S={l:'v',r:0,o:[null,null,null,null],c:vac(),p:['Jugador 1','Jugador 2']},hist=[];
+let S={l:'v',r:0,o:[null,null,null,null],c:vac(),p:['Jugador 1','Jugador 2']},hist=[],act=0;
 const ok=d=>d&&Array.isArray(d.p)&&Array.isArray(d.c)&&Array.isArray(d.o);
+const QV=()=>[[],[],[],[],[],[]];
+// Completa partidas guardadas antes de que existieran los puntos por persona
+const fix=()=>{S.q??=[];S.mn??=[];S.p.forEach((_,i)=>{S.q[i]??=QV();S.mn[i]??=false});act=Math.min(act,S.p.length-1)};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const ini=i=>esc(/^Jugador \d$/.test(S.p[i])?i+1:([...S.p[i].trim()][0]||i+1).toString().toUpperCase());
 const cubo=i=>`<span class="q" style="background:${C[i]}" title="${esc(S.p[i])}">${ini(i)}</span>`;
@@ -335,13 +349,35 @@ $('ve').setAttribute('aria-pressed',v);$('az').setAttribute('aria-pressed',!v);
 $('bd').innerHTML=[0,1,2,3].map(r=>{const k=calc(r),cs=v?[...V[r],0]:[5,4,3,2,1,0],o=O[S.o[r]];
 return `<div class="rn ${r===S.r?'ac':''}" data-r="${r}"><button id="r${r}" aria-pressed="${r===S.r}">Ronda ${r+1}</button><div class="ob">${o?ico(o)+o.t:'Elige objetivo'}</div><div class="tk"><span>${v?'Mayoría':'1 punto por cada uno'}</span><div class="tr" style="--n:${cs.length};--p:${v?'#86b81f':'#63c3c6'}">${cs.map((x,i)=>`<div class="c" style="--m:${95-i*(v?24:15)}%"><b>${x}</b><small>${v?['1.º','2.º','3.º','&nbsp;'][i]:i?'&nbsp;':'máx.'}</small><div class="cu">${k.map((z,p)=>z&&z.cel===i?cubo(p):'').join('')}</div></div>`).join('')}</div></div></div>`}).join('');
 const r=S.r,k=calc(r);
-$('ct').innerHTML=`<h2>Cuenta la ronda ${r+1}</h2><select id="ob" aria-label="Objetivo de la ronda ${r+1}"><option value="">Elige el objetivo</option>${O.map((o,i)=>`<option value="${i}" ${S.o[r]===i?'selected':''}>${o.t}</option>`).join('')}</select>${O[S.o[r]]?`<div class="qc"><p><b>Qué cuentas:</b> ${O[S.o[r]].q}</p><p><b>Ojo:</b> ${O[S.o[r]].z}</p><p><b>Ejemplo:</b> ${O[S.o[r]].j}</p></div>`:''}<p style="margin:12px 0">${v?'Anota cuántos tiene cada quien. Los lugares y empates se calculan solos.':'Anota cuántos tiene cada quien. Se gana 1 punto por cada uno, máximo 5.'}</p>${S.p.map((n,p)=>`<div class="jl">${cubo(p)}<span class="n">${esc(n)}</span><div class="st"><button id="a${p}" data-p="${p}" data-d="-1" aria-label="Quitar uno a ${esc(n)}" ${S.c[r][p]===0?'disabled':''}>−</button><output>${S.c[r][p]??'–'}</output><button id="b${p}" data-p="${p}" data-d="1" aria-label="Sumar uno a ${esc(n)}">+</button></div><span class="pt">${k[p]?k[p].pts+' pt'+(k[p].emp?'<br><small>empate</small>':''):''}</span></div>`).join('')}<div class="bt">${S.c[r].slice(0,S.p.length).some(x=>x==null)?'<button class="o" id="ce">Poner 0 a los que faltan</button>':''}${r<3?`<button id="sg">Ir a la ronda ${r+2}</button>`:''}</div>`;
+$('ct').innerHTML=`<h2>Cuenta la ronda ${r+1}</h2><select id="ob" aria-label="Objetivo de la ronda ${r+1}"><option value="">Elige el objetivo</option>${O.map((o,i)=>`<option value="${i}" ${S.o[r]===i?'selected':''}>${o.t}</option>`).join('')}</select>${O[S.o[r]]?`<div class="qc"><p><b>Qué cuentas:</b> ${O[S.o[r]].q}</p><p><b>Ojo:</b> ${O[S.o[r]].z}</p><p><b>Ejemplo:</b> ${O[S.o[r]].j}</p></div>`:''}<p style="margin:12px 0">${v?'Anota cuántos tiene cada quien. Los lugares y empates se calculan solos.':'Anota cuántos tiene cada quien. Se gana 1 punto por cada uno, máximo 5.'}</p>${S.p.map((n,p)=>`<div class="jl">${cubo(p)}<span class="n">${esc(n)}</span><div class="st"><button id="a${p}" data-p="${p}" data-d="-1" aria-label="Quitar uno a ${esc(n)}" ${S.c[r][p]===0?'disabled':''}>−</button><output>${S.c[r][p]??'–'}</output><button id="b${p}" data-p="${p}" data-d="1" aria-label="Sumar uno a ${esc(n)}">+</button></div><span class="pt">${k[p]?k[p].pts+' pt'+(k[p].emp?'<br><small>empate</small>':''):''}</span></div>`).join('')}<div class="bt">${S.c[r].slice(0,S.p.length).some(x=>x==null)?'<button class="o" id="ce">Poner 0 a los que faltan</button>':''}${r<3?`<button id="sg">Ir a la ronda ${r+2}</button>`:'<a class="ln" href="#puntos">Sumar los puntos finales</a>'}</div>`;
 const t=S.p.map((n,p)=>({n,p,d:[0,1,2,3].map(r=>calc(r)[p]?.pts)})).map(x=>({...x,s:x.d.reduce((a,b)=>a+(b||0),0)})).sort((a,b)=>b.s-a.s);
 $('to').innerHTML=t.map(x=>`<div class="jl">${cubo(x.p)}<span class="n">${esc(x.n)}<br><span class="dt">Rondas: ${x.d.map(y=>y??'–').join(' · ')}</span></span><span class="tt">${x.s}</span></div>`).join('');
 $('mas').disabled=S.p.length>4;$('un').disabled=!hist.length;
 if(foc){const f=$(foc);f&&(f.disabled?$(foc.replace('a','b')):f)?.focus({preventScroll:true})}}
 function jug(){$('ju').innerHTML=S.p.map((n,i)=>`<div class="jl"><span class="q" style="background:${C[i]}">${i+1}</span><input class="nm" id="n${i}" maxlength="18" value="${esc(n)}" aria-label="Nombre del jugador ${i+1}">${S.p.length>1?`<button class="x" id="x${i}" data-x="${i}" aria-label="Quitar a ${esc(n)}">×</button>`:''}</div>`).join('')}
-function ch(f,j){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();f();save();draw();if(j)jug()}
+function ch(f,j){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();f();fix();save();draw();pts();if(j)jug()}
+const Q=[['Puntos de tus aves','El número junto a la pluma de cada ave jugada.'],['Cartas de bonificación','Los puntos que te da cada carta.'],['Objetivos de ronda',''],['Huevos en tus aves','1 punto por huevo. Puedes sumar ave por ave.'],['Comida almacenada','1 punto por ficha sobre tus aves.'],['Cartas solapadas','1 punto por carta debajo de tus aves.']];
+const sum=a=>a.reduce((x,y)=>x+y,0),nums=t=>(t.match(/\d+/g)||[]).map(Number).filter(n=>n>0&&n<1000);
+const hay=p=>S.c.some(c=>c[p]!=null),auto=p=>hay(p)&&!S.mn[p],obj=p=>sum([0,1,2,3].map(r=>calc(r)[p]?.pts||0));
+const val=(p,i)=>i===2&&auto(p)?obj(p):sum(S.q[p][i]),total=p=>sum(Q.map((_,i)=>val(p,i)));
+$('cats').innerHTML=Q.map((q,i)=>`<div class="ca"><div class="h"><label for="zi${i}">${q[0]}</label><output id="zs${i}"></output></div><small id="zh${i}">${q[1]}</small><div class="ad" id="za${i}"><input id="zi${i}" data-i="${i}" type="text" inputmode="tel" enterkeyhint="done" autocomplete="off" placeholder="4+3+2"><button id="zb${i}" data-i="${i}">Sumar</button></div><div class="ks" id="zk${i}"></div>${i===2?'<div class="bt"><button class="o" id="zm"></button></div>':''}</div>`).join('');
+function lab(i){const n=nums($('zi'+i).value);$('zb'+i).textContent=n.length?'Sumar '+sum(n):'Sumar';$('zb'+i).className=n.length?'ls':''}
+function pts(){const p=act;$('qn').textContent='Puntos de '+(S.p[p].trim()||'Jugador '+(p+1));$('qt').textContent=total(p);
+Q.forEach((_,i)=>{const au=i===2&&auto(p);$('zs'+i).textContent=val(p,i);$('za'+i).hidden=$('zk'+i).hidden=au;$('zk'+i).innerHTML=S.q[p][i].map((n,k)=>`<button data-k="${k}" data-i="${i}" aria-label="Quitar ${n}">${n}</button>`).join('');lab(i)});
+$('zh2').textContent=auto(p)?'Viene de los objetivos que marcaste en el tablero.':hay(p)?'Los estás escribiendo a mano.':'Se llenan solos si los marcas en el tablero. También puedes escribirlos.';
+$('zm').parentNode.hidden=!hay(p);$('zm').textContent=S.mn[p]?'Usar los del tablero':'Escribirlos a mano';
+$('pk').innerHTML=S.p.map((n,i)=>`<button id="pk${i}" data-p="${i}" aria-pressed="${i===p}">${cubo(i)}<span>${esc(n)}</span><b>${total(i)}</b></button>`).join('');
+const t=S.p.map((n,i)=>({n,i,t:total(i)})).sort((a,b)=>b.t-a.t),em=t.length>1&&t[0].t>0&&t[0].t===t[1].t;
+$('rk').innerHTML=t.map(x=>`<button class="rk" data-p="${x.i}"><span>${t.filter(y=>y.t>x.t).length+1}.º</span>${cubo(x.i)}<span class="n">${esc(x.n)}<small>Aves ${val(x.i,0)} · Bonif. ${val(x.i,1)} · Objetivos ${val(x.i,2)} · Huevos ${val(x.i,3)} · Comida ${val(x.i,4)} · Solapadas ${val(x.i,5)}</small></span><span class="tt">${x.t}</span></button>`).join('')+(em?'<p style="margin:12px 0 0">Hay empate en primer lugar: gana quien tenga más comida sin usar.</p>':'')}
+function add(i){const n=nums($('zi'+i).value);if(!n.length)return;$('zi'+i).value='';ch(()=>S.q[act][i].push(...n))}
+function quien(p){Q.forEach((_,i)=>add(i));act=p;pts()}
+$('cats').onpointerdown=$('cats').onmousedown=e=>{if(e.target.closest('.ad button'))e.preventDefault()};
+$('cats').oninput=e=>lab(+e.target.dataset.i);
+$('cats').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();add(+e.target.dataset.i)}};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='zm')return ch(()=>S.mn[act]=!S.mn[act]);const i=+b.dataset.i;
+if(b.dataset.k)return ch(()=>S.q[act][i].splice(+b.dataset.k,1));add(i);$('zi'+i).focus({preventScroll:true})};
+$('pk').onclick=e=>{const b=e.target.closest('button');if(b){quien(+b.dataset.p);$(b.id).focus({preventScroll:true})}};
+$('rk').onclick=e=>{const b=e.target.closest('button');if(b){quien(+b.dataset.p);$('pk').scrollIntoView({block:'nearest'})}};
 $('ve').onclick=()=>ch(()=>S.l='v');$('az').onclick=()=>ch(()=>S.l='a');
 $('bd').onclick=e=>{const d=e.target.closest('.rn');if(!d)return;S.r=+d.dataset.r;save();draw();if(e.target.closest('.ob'))$('ob').focus();if(innerWidth<861)$('ct').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
 $('ct').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -349,14 +385,14 @@ if(b.id==='sg'){S.r++;save();return draw()}
 if(b.id==='ce')return ch(()=>S.p.forEach((_,p)=>S.c[S.r][p]??=0));
 ch(()=>{const p=+b.dataset.p;S.c[S.r][p]=Math.max(0,(S.c[S.r][p]||0)+ +b.dataset.d)})};
 $('ct').onchange=e=>{if(e.target.id==='ob')ch(()=>S.o[S.r]=e.target.value===''?null:+e.target.value)};
-$('ju').oninput=e=>{S.p[+e.target.id.slice(1)]=e.target.value;save();draw()};
-$('ju').onclick=e=>{const b=e.target.closest('[data-x]');if(b)ch(()=>{const i=+b.dataset.x;S.p.splice(i,1);S.c.forEach(c=>{c.splice(i,1);c.push(null)})},1)};
+$('ju').oninput=e=>{S.p[+e.target.id.slice(1)]=e.target.value;save();draw();pts()};
+$('ju').onclick=e=>{const b=e.target.closest('[data-x]');if(b)ch(()=>{const i=+b.dataset.x;S.p.splice(i,1);S.q.splice(i,1);S.mn.splice(i,1);if(act>i)act--;S.c.forEach(c=>{c.splice(i,1);c.push(null)})},1)};
 $('mas').onclick=()=>ch(()=>S.p.push('Jugador '+(S.p.length+1)),1);
 $('al').onclick=()=>ch(()=>{const a=O.map((_,i)=>i);S.o=S.o.map(()=>a.splice(Math.floor(Math.random()*a.length),1)[0])});
-$('un').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());save();draw();jug()}};
+$('un').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());fix();save();draw();pts();jug()}};
 $('nu').onclick=()=>$('cf').hidden=false;$('no').onclick=()=>$('cf').hidden=true;
-$('si').onclick=()=>{$('cf').hidden=true;ch(()=>{S.o=[null,null,null,null];S.c=vac();S.r=0})};
-const start=d=>{if(!ok(d))try{d=JSON.parse(localStorage.getItem(K))}catch{}if(ok(d))S=d;draw();jug()};
+$('si').onclick=()=>{$('cf').hidden=true;Q.forEach((_,i)=>$('zi'+i).value='');ch(()=>{S.o=[null,null,null,null];S.c=vac();S.r=0;S.q=[];S.mn=[];act=0})};
+const start=d=>{if(!ok(d))try{d=JSON.parse(localStorage.getItem(K))}catch{}if(ok(d))S=d;fix();draw();pts();jug()};
 start();
 $('los').innerHTML=O.map(o=>`<div class="b">${ico(o)}<h3>${o.t}</h3><p>${o.q}</p><p><b>Ojo:</b> ${o.z}</p><p><b>Ejemplo:</b> ${o.j}</p></div>`).join('');
 }</script>
@@ -406,8 +442,7 @@ $('all').onclick=()=>{const o=det.some(d=>!d.open);det.forEach(d=>d.open=o);$('a
 
 const R=[{n:'Bosque: comida',u:['comida','comidas'],a:1,c:'descartar 1 carta para ganar 1 comida más'},{n:'Pradera: huevos',u:['huevo','huevos'],a:2,c:'pagar 1 comida para poner 1 huevo más'},{n:'Humedal: cartas',u:['carta','cartas'],a:1,c:'descartar 1 huevo para robar 1 carta más'}];
 const cost=['0 huevos','1 huevo','1 huevo','2 huevos','2 huevos'],col=['#d9652e','#3f7fb5','#8a5a9c','#b5892b','#4f8a5b'],I=[0,1,2,3,4,5];
-const D=[['Puntos de tus aves',38],['Cartas de bonificación',5],['Objetivos de ronda',12],['Huevos en tus aves',14],['Comida almacenada',3],['Cartas solapadas',4]];
-let st={n:[0,0,0],v:D.map(d=>d[1])},tm;
+let st={n:[0,0,0]},tm;
 const bird=c=>`<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 24L1 34l8-1 8-6z" fill="#4a3a2c"/><path d="M7 26Q12 11 27 11q3-9 11-7 7 3 4 11-3 17-19 18-10 0-16-7z" fill="${c}"/><path d="M11 25q4-9 17-9-3 11-17 9z" fill="#0004"/><path d="M42 9l6 3-6 2z" fill="#33302a"/><circle cx="37" cy="9" r="1.7" fill="#14241d"/><path d="M22 33v6M27 32v7" stroke="#33302a" stroke-width="2"/></svg>`;
 const amt=(r,i)=>R[r].a+(i>>1),save=()=>window.claude?.hot?.snapshot?.(()=>st);
 all('.six').forEach(e=>{const k=+e.dataset.r;e.innerHTML=`<div class="slots">${I.map(i=>`<div class="s"><small>${i} ${i===1?'ave':'aves'}</small><strong>${amt(k,i)}</strong>${i%2?'+1':'&nbsp;'}</div>`).join('')}</div>`});
@@ -419,19 +454,14 @@ tm=setInterval(()=>{$('s'+k+i)?.classList.remove('on');i--;if(i<0)return clearIn
 $('mat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,d=+b.dataset.d;
 if(!d)return use(k);clearInterval(tm);const o=st.n[k];st.n[k]=Math.max(0,Math.min(5,o+d));mat();const f=$(b.id);(f.disabled?$('u'+k):f).focus({preventScroll:true});save();
 if(d>0)$('msg').innerHTML=`<b>Juegas un ave en la columna ${o+1}.</b> Cuesta ${cost[o]} más la comida de la carta. Tu cubo empezará un espacio más a la derecha en esta fila.`;else use(k)};
-function tot(){$('tot').textContent=st.v.reduce((a,b)=>a+b,0)}
-function calc(){$('calc').innerHTML=D.map((d,i)=>`<label for="c${i}">${d[0]}<input id="c${i}" type="number" inputmode="numeric" min="0" value="${+st.v[i]||0}"></label>`).join('');tot()}
-$('calc').oninput=e=>{st.v[+e.target.id.slice(1)]=Math.max(0,Math.floor(+e.target.value)||0);tot();save()};
-$('clr').onclick=()=>{st.v=D.map(()=>0);calc();save()};
 $('rd').innerHTML=[8,7,6,5].map((n,i)=>`<div><b>Ronda ${i+1}</b><i>${'<u></u>'.repeat(n)+'<u class="x"></u>'.repeat(8-n)}</i><strong>${n}</strong></div>`).join('');
 
-const IC={inicio:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',aprender:'<path d="M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14"/>',turno:'<path d="M12 2l8 4.500v9L12 20l-8-4.500v-9zM4 6.500l8 4.500 8-4.500M12 11v9"/>',tablero:'<path d="M3 4h18v16H3zM9 4v16M9 9.300h12M9 14.600h12"/>',puntos:'<path d="M5 21Q4 8 19 3q2 14-11 14M5 21l8-10"/>',dudas:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500q0-3 2.700-3t2.600 2.500q0 1.600-2.800 3.200v1.300M12 17v.1"/>'};
+const IC={inicio:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',aprender:'<path d="M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14"/>',turno:'<path d="M12 2l8 4.500v9L12 20l-8-4.500v-9zM4 6.500l8 4.500 8-4.500M12 11v9"/>',tablero:'<path d="M3 4h18v16H3zM9 4v16M9 9.300h12M9 14.600h12"/>',dudas:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500q0-3 2.700-3t2.600 2.500q0 1.600-2.800 3.200v1.300M12 17v.1"/>'};
 // Sección, nombre, temas: [id, nombre corto, color, color de texto, es subtema de poderes]
 const G=[['inicio','Inicio',[['inicio','Inicio']]],
 ['aprender','Aprender',[['esencial','Lo esencial'],['componentes','Qué trae la caja'],['preparacion','Preparar la partida'],['carta','Leer una carta'],['ejemplo','Ronda de ejemplo'],['consejos','Consejos y errores']]],
 ['turno','Mi turno',[['turno','Cómo es un turno'],['jugar','Jugar un ave','#6b2f63'],['comida','Obtener comida','#2a6649'],['huevos','Poner huevos','#f2b632','#2b1f00'],['robar','Robar cartas','#1b6592'],['poderes','Poderes','#a85f22'],['hab-todos','Todos obtienen un dado',0,0,1],['hab-comedero','Si el comedero se vacía',0,0,1],['hab-otras','Otras habilidades',0,0,1]]],
-['tablero','Tablero',[['tablero','Tablero de objetivos'],['losetas','Las 16 losetas'],['rondas','Rondas y empates']]],
-['puntos','Puntos',[['puntos','Sumar mis puntos'],['bonificacion','Cartas de bonificación']]],
+['tablero','Tablero y puntos',[['tablero','Tablero y puntos'],['puntos','Puntos por persona'],['losetas','Las 16 losetas'],['rondas','Rondas y empates'],['bonificacion','Cartas de bonificación']]],
 ['dudas','Dudas',[['dudas','Preguntas frecuentes'],['glosario','Glosario']]]];
 const ids=G.flatMap(g=>g[2].map(t=>t[0])),nm={},gr={};G.forEach(g=>g[2].forEach(t=>{nm[t[0]]=t[1];gr[t[0]]=g}));
 const lk=(t,c)=>`<a href="#${t[0]}" ${t[0]===c?'aria-current="page"':''} style="${t[2]?`--k:${t[2]};`:''}${t[3]?`--kt:${t[3]}`:''}">${t[1]}</a>`;
@@ -446,9 +476,10 @@ $('need').onclick=e=>{const b=e.target.closest('button');if(b){need(+b.dataset.j
 function show(){let c=location.hash.slice(1);if(!nm[c])c='inicio';const g=gr[c],T=g[2],i=T.findIndex(t=>t[0]===c);
 if(PS.some(p=>p[0]===c)&&!seen.includes(c)){seen.push(c);try{localStorage.setItem(PK,JSON.stringify(seen))}catch{}}
 ids.forEach(d=>$(d).hidden=d!==c);$('res').hidden=true;
+if(c==='tablero'||c==='puntos'){const m=c==='puntos';$(c).querySelector('.lead').after($('caja'));$('mo').hidden=m;$('mp').hidden=!m;$('mt').toggleAttribute('aria-current',!m);$('mu').toggleAttribute('aria-current',m)}
 $('tabs').innerHTML=G.map(x=>`<a href="#${x[2][0][0]}" ${x===g?'aria-current="true"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[0]]}</svg>${x[1]}</a>`).join('');
 const sub=T.filter(t=>t[4]),enSub=c==='poderes'||T[i][4];
-$('ch').hidden=T.length<2;$('ch').innerHTML=`<div class="chips">${T.filter(t=>!t[4]).map(t=>lk(t,c)).join('')}</div>${sub.length&&enSub?`<div class="chips s2">${sub.map(t=>lk(t,c)).join('')}</div>`:''}`;
+$('ch').hidden=T.length<2;$('ch').innerHTML=`<div class="chips">${T.filter(t=>!t[4]&&t[0]!=='puntos').map(t=>lk(t,c==='puntos'?'tablero':c)).join('')}</div>${sub.length&&enSub?`<div class="chips s2">${sub.map(t=>lk(t,c)).join('')}</div>`:''}`;
 $('pn').hidden=T.length<2;$('pn').innerHTML=(i?`<a href="#${T[i-1][0]}">Anterior: ${T[i-1][1]}</a>`:'<a href="#inicio">Volver al inicio</a>')+(i<T.length-1?`<a href="#${T[i+1][0]}">Siguiente: ${T[i+1][1]}</a>`:'');
 path()}
 const go=()=>{$('q').value='';show();scrollTo(0,0)};
@@ -465,7 +496,7 @@ ids.forEach(d=>$(d).hidden=true);$('pn').hidden=$('ch').hidden=true;$('res').hid
 $('res').innerHTML=`<h2>${r.length?r.length+(r.length===1?' resultado':' resultados'):'Sin resultados'}</h2>`+(r.length?'':'<p>Prueba con una sola palabra, como «huevos», «dados» o «empate».</p>')+r.map(({x,i})=>`<a class="hit" data-h="${i}" href="#${x.s}"><small>${gr[x.s][1]}: ${nm[x.s]}</small><b>${x.h}</b><span>${x.p.length>170?x.p.slice(0,170).replace(/\s\S*$/,'')+'…':x.p}</span></a>`).join('');scrollTo(0,0)};
 $('res').onclick=e=>{const a=e.target.closest('.hit');if(!a)return;e.preventDefault();const x=ix[a.dataset.h];
 history.replaceState(null,'','#'+x.s);go();if(x.e.tagName==='DETAILS')x.e.open=true;x.e.scrollIntoView()};
-const start=d=>{if(d?.n&&d?.v)st=d;mat();calc();use(0);show()};
+const start=d=>{if(d?.n)st=d;mat();use(0);show()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }</script>
 </body></html>
