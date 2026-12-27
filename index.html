@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cómo jugar Wingspan</title>
-<meta name="claude:search" content="Guía desglosada en español del juego de mesa Wingspan (juego base), con menú por temas y buscador de dudas. Explica componentes, preparación, cartas, las cuatro acciones, poderes, habilidades caso por caso, rondas, bonificaciones y puntos. Trae tablero de objetivos de ronda para jugar sin el de cartón, las 16 losetas explicadas, tablero de práctica, ronda de ejemplo, preguntas frecuentes y calculadora. Verde bosque, amarillo pradera y azul humedal. Reglas, tutorial, manual.">
+<meta name="claude:search" content="Guía desglosada en español del juego de mesa Wingspan (juego base), con un inicio visual que usa el tablero como menú, pestañas y buscador de dudas. Explica componentes, preparación, cartas, las cuatro acciones, poderes, habilidades caso por caso, rondas, bonificaciones y puntos. Trae tablero de objetivos de ronda para jugar sin el de cartón, las 16 losetas explicadas, tablero de práctica, ronda de ejemplo, preguntas frecuentes y calculadora. Verde bosque, amarillo pradera y azul humedal. Reglas, tutorial, manual.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Overlock:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -21,30 +21,40 @@ a{color:inherit}button,input{font:inherit}button{min-height:44px;cursor:pointer;
 </style></head><body>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--f);color:#fff;display:flex;gap:12px;align-items:center;padding:10px max(16px,2vw)}
-.bar h1{font-size:23px;flex:1;white-space:nowrap}.bar input{width:min(340px,100%);height:44px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#14241d;font-size:16px}
-#mb{background:var(--g);color:#2b1f00}
-.wrap{display:grid;grid-template-columns:262px minmax(0,1fr)}
-nav{background:var(--f);color:#fff;padding:10px 12px 40px}nav>div{position:sticky;top:74px;max-height:calc(100vh - 84px);overflow-y:auto}
-nav b{display:block;font-size:14px;color:#a9cdb9;padding:14px 12px 4px}
-nav a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;line-height:1.3}nav a:hover{background:#24573f}nav a[aria-current]{background:var(--g);color:#2b1f00;font-weight:700}
-main{padding:clamp(24px,4vw,50px) clamp(16px,4vw,56px) 60px;min-height:90vh}main>*{max-width:940px}
-nav .sub{border:0;margin-left:12px}nav .sub summary{font-size:16px;font-weight:600;padding:9px 12px;min-height:44px;border-radius:7px}nav .sub summary:hover{background:#24573f}nav .sub a{margin-left:16px;font-size:16px}
-@media(min-width:900px){#mb{display:none}}
-@media(max-width:899px){.wrap{display:block}nav{display:none;position:fixed;inset:64px 0 0;z-index:4;overflow-y:auto}nav.open{display:block}nav>div{position:static;max-height:none}nav a{padding:12px}}
-@media(max-width:560px){.bar{flex-wrap:wrap}.bar input{width:100%;order:3}nav{inset:118px 0 0}html{scroll-padding-top:134px}}
+.bar{position:sticky;top:0;z-index:6;background:var(--f);color:#fff;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:9px max(16px,calc(50vw - 540px))}
+.bar h1{font-size:23px;white-space:nowrap}.bar h1 a{text-decoration:none}.bar input{flex:1 1 240px;height:44px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#14241d;font-size:16px}
+#tabs{display:flex;gap:4px;flex:1 0 100%}#tabs a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;text-decoration:none;font-weight:700;line-height:1.1}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}#tabs a:hover{background:#24573f}#tabs [aria-current]{background:var(--g)!important;color:#2b1f00}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips a{display:inline-flex;align-items:center;min-height:42px;padding:6px 15px;border-radius:21px;text-decoration:none;font-weight:700;font-size:16px;line-height:1.15;border:2px solid var(--k,var(--f));color:var(--ink)}.chips a[aria-current]{background:var(--k,var(--f));color:var(--kt,#fff)}
+.chips.s2{padding-left:14px;border-left:4px solid #c4783a}.chips.s2 a{--k:#a85f22;font-size:15px;min-height:40px}
+main{max-width:1080px;margin:auto;padding:22px 16px 60px;min-height:80vh}main section{margin-top:24px}main #inicio{margin-top:4px}
+@media(max-width:700px){#tabs{position:fixed;inset:auto 0 0;background:var(--f);padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));gap:2px;box-shadow:0 -3px 12px #0005}#tabs a{flex-direction:column;gap:3px;font-size:13px;min-height:54px;padding:4px 0}main{padding-bottom:120px}.bar h1{font-size:21px}html{scroll-padding-top:120px}}
+@media(min-width:701px){html{scroll-padding-top:130px}}
 </style>
-<div class="bar"><h1>Cómo jugar Wingspan</h1><button id="mb" aria-expanded="false" aria-controls="nav">Menú</button><input id="q" type="search" placeholder="Busca tu duda: huevos, comedero…" aria-label="Buscar en la guía"></div>
-<div class="wrap">
-<nav id="nav" aria-label="Temas"><div>
-<b>Empieza aquí</b><a href="#inicio">Lo esencial</a><a href="#componentes">Qué trae la caja</a><a href="#preparacion">Preparar la partida</a><a href="#carta">Leer una carta de ave</a>
-<b>Tu turno</b><a href="#turno">Cómo funciona un turno</a><a href="#jugar">Jugar un ave</a><a href="#comida">Obtener comida</a><a href="#huevos">Poner huevos</a><a href="#robar">Robar cartas</a><a href="#poderes">Poderes de las aves</a>
-<details class="sub" id="sub"><summary>Habilidades explicadas</summary><a href="#hab-todos">Todos obtienen un dado</a><a href="#hab-comedero">Si el comedero se vacía</a><a href="#hab-otras">Otras habilidades</a></details>
-<b>Rondas y puntos</b><a href="#tablero">Tablero de objetivos</a><a href="#losetas">Las 16 losetas</a><a href="#rondas">Rondas y objetivos</a><a href="#bonificacion">Cartas de bonificación</a><a href="#puntos">Puntuación final</a>
-<b>Aclara y practica</b><a href="#ejemplo">Una ronda de ejemplo</a><a href="#dudas">Preguntas frecuentes</a><a href="#consejos">Consejos y errores</a><a href="#glosario">Glosario</a>
-</div></nav>
+<div class="bar"><h1><a href="#inicio">Cómo jugar Wingspan</a></h1><input id="q" type="search" placeholder="Busca tu duda: huevos, comedero…" aria-label="Buscar en la guía"><nav id="tabs" aria-label="Secciones"></nav></div>
 <main id="main" tabindex="-1" style="outline:0">
 <div id="res" hidden aria-live="polite"></div>
+<nav id="ch" aria-label="Temas de esta sección"></nav>
+<style>
+.map{display:grid;border-radius:16px;overflow:hidden;margin:16px 0 34px;box-shadow:0 7px 0 #0c2a1e}.map a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 0 0 20px;min-height:104px;text-decoration:none;color:#fff;overflow:hidden}
+.map b{font:900 clamp(23px,3.6vw,30px)/1.1 Overlock,Cabin,sans-serif;display:block}.map small{font-size:16px;display:block;margin-top:3px;line-height:1.3}.map svg{height:104px;width:clamp(120px,34vw,330px);display:block}.map a:hover b,.go a:hover b{text-decoration:underline}
+.m0{background:#6b2f63}.m1{background:#2a6649}.map .m2{background:#f2b632;color:#2b1f00}.m3{background:#1b6592}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));gap:12px;margin:12px 0 34px}.go a{border-radius:14px;padding:16px 18px;text-decoration:none;background:var(--tip);display:block;line-height:1.35}.go b{display:block;font:900 21px/1.15 Overlock,Cabin,sans-serif;margin-bottom:4px}
+.go .pw{display:flex;align-items:center;gap:10px;font-weight:700;padding:12px}.go .pw i{width:30px;height:34px;border-radius:6px;flex:none;display:grid;place-items:center;font-style:normal;font-size:17px;color:#1f1005;border:1px solid #0003}
+.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0 8px}.path li{margin:0;max-width:none}.path a{display:flex;gap:10px;align-items:center;min-height:56px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-decoration:none;font-weight:700;line-height:1.2}.path i{width:30px;height:30px;border-radius:50%;background:var(--f);color:#fff;display:grid;place-items:center;font-style:normal;flex:none}.path .ok i{background:var(--g);color:#2b1f00}.path .nx{border-color:var(--a)}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.need button{background:none;border:2px solid var(--line);color:var(--ink)}.need [aria-pressed=true]{background:var(--f);color:#fff;border-color:var(--f)}#nr{background:var(--tip);border-radius:12px;padding:16px 18px;min-height:92px;margin-bottom:34px}#nr p{margin:0 0 6px}#nr a{font-weight:700}
+</style>
+<section id="inicio"><h2>¿Qué quieres hacer?</h2><p class="lead" style="margin:0">Toca una parte de tu tablero para ver cómo se usa.</p>
+<div class="map">
+<a class="m0" href="#jugar"><span><b>Jugar un ave</b><small>Bajar una carta de mi mano</small></span><svg viewBox="0 0 330 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="rotate(-9 190 60)"><rect x="150" y="14" width="66" height="92" rx="7" fill="#e9dff0"/></g><g transform="rotate(8 250 60)"><rect x="222" y="10" width="72" height="100" rx="7" fill="#fffdf4"/><path d="M234 62q6-20 26-20 4-13 15-10 10 4 6 15-5 22-26 22-13 0-21-7z" fill="#d9652e"/><path d="M281 38l9 4-9 3z" fill="#33302a"/><rect x="222" y="82" width="72" height="14" fill="#c4783a"/></g></svg></a>
+<a class="m1" href="#comida"><span><b>Obtener comida</b><small>Bosque: tomar dados del comedero</small></span><svg viewBox="0 0 330 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M60 104l34-70 34 70zM120 104l44-94 44 94z" fill="#1f5139"/><path d="M190 104l36-78 36 78zM262 104l40-90 40 90z" fill="#3b8a63"/><g fill="#fffdf4"><rect x="186" y="58" width="36" height="36" rx="7"/><rect x="232" y="64" width="34" height="34" rx="7"/></g><circle cx="204" cy="76" r="8" fill="#c02f3b"/><path d="M241 81q8-9 16 0-8 9-16 0z" fill="#1b6592"/></svg></a>
+<a class="m2" href="#huevos"><span><b>Poner huevos</b><small>Pradera: ponerlos sobre mis aves</small></span><svg viewBox="0 0 330 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M20 104q120-60 310-34v34z" fill="#d99a1c"/><path d="M170 76h112q-6 34-56 34t-56-34z" fill="#7a4d24"/><g fill="#fffdf4"><ellipse cx="200" cy="62" rx="16" ry="21"/><ellipse cx="252" cy="62" rx="16" ry="21"/></g><ellipse cx="226" cy="57" rx="17" ry="23" fill="#cfe3e6"/><path d="M166 76h120v9H166z" fill="#5e3917"/></svg></a>
+<a class="m3" href="#robar"><span><b>Robar cartas</b><small>Humedal: conseguir más aves</small></span><svg viewBox="0 0 330 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M30 70q25-12 50 0t50 0 50 0 50 0 50 0 60 0v40H30z" fill="#3d90c2"/><g stroke="#fff" stroke-width="3"><rect x="176" y="22" width="48" height="66" rx="6" fill="#8fc6c4" transform="rotate(-8 200 55)"/><rect x="210" y="18" width="48" height="66" rx="6" fill="#a9d6cf"/><rect x="246" y="22" width="48" height="66" rx="6" fill="#8fc6c4" transform="rotate(8 270 55)"/></g><path d="M30 88q25-12 50 0t50 0 50 0 50 0 50 0 60 0v20H30z" fill="#124d73"/></svg></a></div>
+<h3>¿No sabes qué acción elegir? Dime qué te falta</h3><div class="need" id="need"></div><div id="nr" aria-live="polite"></div>
+<h3>¿Qué está pasando en la partida?</h3><div class="go"><a href="#tablero"><b>Terminó la ronda</b>Marca el objetivo en el tablero</a><a href="#losetas"><b>No entiendo la loseta</b>Mira qué cuenta cada una</a><a href="#puntos"><b>Terminó la partida</b>Suma los puntos con la calculadora</a><a href="#dudas"><b>Hay una discusión</b>Revisa las preguntas frecuentes</a></div>
+<h3>¿Qué dice la franja de tu carta?</h3><div class="go"><a class="pw" href="#poderes" data-to="pw-m"><i style="background:#d48a4c"></i>Marrón: al activarla</a><a class="pw" href="#poderes" data-to="pw-s"><i style="background:#fff"></i>Sin color: al jugarla</a><a class="pw" href="#poderes" data-to="pw-r"><i style="background:#f2a3b8"></i>Rosa: entre turnos</a><a class="pw" href="#poderes" data-to="pw-c"><i style="background:#d48a4c">☠</i>Calavera: depredador</a><a class="pw" href="#hab-todos"><i style="background:#2a6649;color:#fff">+1</i>Todos ganan algo</a></div>
+<h3>¿Es tu primera partida?</h3><p style="margin:0">Sigue estos 5 pasos. <span id="pp"></span></p><ol class="path" id="path"></ol></section>
+
 
 <style>
 .ans{background:var(--g);color:#2b1f00;border-radius:14px;padding:22px 24px;margin:20px 0 26px}.ans p:last-child{margin:0}
@@ -59,7 +69,7 @@ nav .sub{border:0;margin-left:12px}nav .sub summary{font-size:16px;font-weight:6
 #msg{border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;min-height:80px}
 .six{border-radius:12px;padding:14px;margin:12px 0 16px}.six .s{height:88px}.six .s small{font-size:13px;margin-bottom:4px}
 </style>
-<section id="inicio"><h2>Lo esencial</h2><p class="lead">Diriges una reserva de aves. En 4 rondas atraes aves, juntas comida, pones huevos y robas cartas. Gana quien tenga más puntos.</p>
+<section id="esencial"><h2>Lo esencial</h2><p class="lead">Diriges una reserva de aves. En 4 rondas atraes aves, juntas comida, pones huevos y robas cartas. Gana quien tenga más puntos.</p>
 <div class="ans b"><h3>¿Necesito un ave en la fila para usarla?</h3><p><b>No.</b> Puedes usar cualquier fila aunque esté vacía: el bosque te da 1 comida, la pradera 2 huevos y el humedal 1 carta. Las aves sirven para ganar <b>más</b> y para sumar sus poderes.</p><p>Solo cuida los huevos: se ponen sobre aves, así que necesitas al menos una, en cualquier fila, para aprovecharlos.</p></div>
 <div class="b tip"><h3>¿Ya están jugando?</h3><p>Abre el <a href="#tablero"><b>tablero de objetivos</b></a> para marcar las 4 rondas sin gastar el de cartón, o consulta <a href="#losetas"><b>qué cuenta cada loseta</b></a>.</p></div>
 <div class="b"><h3>Compruébalo en este tablero</h3><p>Agrega o quita aves y pulsa «Usar fila». El recuadro rojo es donde va tu cubo; «+1» indica un cambio opcional.</p><div class="mat" id="mat"></div><div id="msg" aria-live="polite"></div></div>
@@ -152,12 +162,12 @@ nav .sub{border:0;margin-left:12px}nav .sub summary{font-size:16px;font-weight:6
 
 <style>.t{display:inline-block;padding:4px 12px;border-radius:6px;font-weight:700;margin-bottom:8px;color:#1f1005}</style>
 <section id="poderes"><h2>Poderes de las aves</h2><p class="lead">El color de la franja dice cuándo se usa. Todos son opcionales.</p>
-<div class="b"><span class="t" style="background:#d48a4c">Marrón</span><h3>Al activarse</h3><p>Se usa cada vez que haces la acción de su fila. Un ave marrón del bosque se activa cuando obtienes comida; una de la pradera, cuando pones huevos; una del humedal, cuando robas cartas.</p><p>No importa qué da el poder: un ave del bosque puede darte cartas o huevos. Van de derecha a izquierda, y puedes saltarte las que no quieras.</p></div>
-<div class="b"><span class="t" style="background:#fff;border:1px solid #b9a99c">Sin color</span><h3>Al jugarse</h3><p>Se usa una sola vez, justo cuando colocas el ave. Si no lo usas entonces, ya no podrás hacerlo.</p></div>
-<div class="b"><span class="t" style="background:#f2a3b8">Rosa</span><h3>Una vez entre turnos</h3><p>Se dispara cuando otra persona hace lo que indica la carta. Funciona máximo una vez entre un turno tuyo y el siguiente. Conviene avisar qué lo activa para que todos te ayuden a recordarlo.</p></div>
+<div class="b" id="pw-m"><span class="t" style="background:#d48a4c">Marrón</span><h3>Al activarse</h3><p>Se usa cada vez que haces la acción de su fila. Un ave marrón del bosque se activa cuando obtienes comida; una de la pradera, cuando pones huevos; una del humedal, cuando robas cartas.</p><p>No importa qué da el poder: un ave del bosque puede darte cartas o huevos. Van de derecha a izquierda, y puedes saltarte las que no quieras.</p></div>
+<div class="b" id="pw-s"><span class="t" style="background:#fff;border:1px solid #b9a99c">Sin color</span><h3>Al jugarse</h3><p>Se usa una sola vez, justo cuando colocas el ave. Si no lo usas entonces, ya no podrás hacerlo.</p></div>
+<div class="b" id="pw-r"><span class="t" style="background:#f2a3b8">Rosa</span><h3>Una vez entre turnos</h3><p>Se dispara cuando otra persona hace lo que indica la carta. Funciona máximo una vez entre un turno tuyo y el siguiente. Conviene avisar qué lo activa para que todos te ayuden a recordarlo.</p></div>
 <div class="b"><h3>Almacenar comida</h3><p>La ficha queda sobre el ave. Ya no puedes gastarla y vale 1 punto al final.</p></div>
 <div class="b"><h3>Solapar cartas (bandada)</h3><p>Metes una carta debajo del ave. Vale 1 punto al final, sin importar qué ave sea. Ya no cuenta como carta de tu mano ni como ave jugada.</p></div>
-<div class="b"><h3>Depredadores</h3><p>Hay dos formas comunes de cazar:</p><ul><li><b>Con el mazo:</b> revelas la carta superior. Si su envergadura es menor que la indicada, la solapas; si no, la descartas.</li><li><b>Con dados:</b> lanzas los que están fuera del comedero. Si sale la comida indicada, la almacenas en el ave.</li></ul></div>
+<div class="b" id="pw-c"><h3>Depredadores (calavera ☠)</h3><p>Hay dos formas comunes de cazar:</p><ul><li><b>Con el mazo:</b> revelas la carta superior. Si su envergadura es menor que la indicada, la solapas; si no, la descartas.</li><li><b>Con dados:</b> lanzas los que están fuera del comedero. Si sale la comida indicada, la almacenas en el ave.</li></ul></div>
 <div class="b"><h3>Poderes que ayudan a todos</h3><p>Algunos dan algo a cada persona. Los demás no usan cubos. Si una carta contradice una regla general, manda la carta.</p><ul><li><a href="#hab-todos">Todos obtienen un dado: paso a paso</a></li><li><a href="#hab-comedero">Qué pasa si el comedero se vacía</a></li><li><a href="#hab-otras">Otras habilidades explicadas</a></li></ul></div></section>
 
 <style>.ch{list-style:none;padding:0;display:grid;gap:8px;margin:12px 0}.ch li{max-width:none;margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;background:#2a6649;color:#fff;border-radius:9px;padding:12px 14px}.ch .x{background:var(--g);color:#2b1f00}</style>
@@ -289,7 +299,7 @@ select,.nm{width:100%;height:46px;border:0;border-radius:8px;background:#fff;col
 
 <style>.pn{display:flex;justify-content:space-between;gap:12px;margin-top:44px;flex-wrap:wrap}.pn a{background:var(--f);color:#fff;text-decoration:none;border-radius:8px;padding:12px 16px;font-weight:700}.hit{display:block;text-decoration:none;border-bottom:1px solid var(--line);padding:14px 0}.hit b{display:block;font-size:19px}.hit small{font-size:14px;color:var(--a);font-weight:700}.hit span{display:block;color:var(--soft)}</style>
 <div class="pn" id="pn"></div>
-</main></div>
+</main>
 
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -415,25 +425,44 @@ $('calc').oninput=e=>{st.v[+e.target.id.slice(1)]=Math.max(0,Math.floor(+e.targe
 $('clr').onclick=()=>{st.v=D.map(()=>0);calc();save()};
 $('rd').innerHTML=[8,7,6,5].map((n,i)=>`<div><b>Ronda ${i+1}</b><i>${'<u></u>'.repeat(n)+'<u class="x"></u>'.repeat(8-n)}</i><strong>${n}</strong></div>`).join('');
 
-const L=all('nav a'),ids=L.map(a=>a.hash.slice(1)),name=i=>L[i].textContent;
-const menu=o=>{$('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);$('mb').textContent=o?'Cerrar':'Menú'};
-$('mb').onclick=()=>menu(!$('nav').classList.contains('open'));
-addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
-function show(){let i=ids.indexOf(location.hash.slice(1));if(i<0)i=0;
-ids.forEach((d,j)=>{$(d).hidden=j!==i;j===i?L[j].setAttribute('aria-current','page'):L[j].removeAttribute('aria-current')});
-$('res').hidden=true;$('pn').hidden=false;if(/^(hab|pod)/.test(ids[i]))$('sub').open=true;
-$('pn').innerHTML=(i?`<a href="#${ids[i-1]}">Anterior: ${name(i-1)}</a>`:'<span></span>')+(i<ids.length-1?`<a href="#${ids[i+1]}">Siguiente: ${name(i+1)}</a>`:'')}
-const go=()=>{$('q').value='';menu(false);show();scrollTo(0,0)};
-addEventListener('hashchange',go);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!a.dataset.h&&a.hash===location.hash)go()});
+const IC={inicio:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',aprender:'<path d="M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14"/>',turno:'<path d="M12 2l8 4.500v9L12 20l-8-4.500v-9zM4 6.500l8 4.500 8-4.500M12 11v9"/>',tablero:'<path d="M3 4h18v16H3zM9 4v16M9 9.300h12M9 14.600h12"/>',puntos:'<path d="M5 21Q4 8 19 3q2 14-11 14M5 21l8-10"/>',dudas:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500q0-3 2.700-3t2.600 2.500q0 1.600-2.800 3.200v1.300M12 17v.1"/>'};
+// Sección, nombre, temas: [id, nombre corto, color, color de texto, es subtema de poderes]
+const G=[['inicio','Inicio',[['inicio','Inicio']]],
+['aprender','Aprender',[['esencial','Lo esencial'],['componentes','Qué trae la caja'],['preparacion','Preparar la partida'],['carta','Leer una carta'],['ejemplo','Ronda de ejemplo'],['consejos','Consejos y errores']]],
+['turno','Mi turno',[['turno','Cómo es un turno'],['jugar','Jugar un ave','#6b2f63'],['comida','Obtener comida','#2a6649'],['huevos','Poner huevos','#f2b632','#2b1f00'],['robar','Robar cartas','#1b6592'],['poderes','Poderes','#a85f22'],['hab-todos','Todos obtienen un dado',0,0,1],['hab-comedero','Si el comedero se vacía',0,0,1],['hab-otras','Otras habilidades',0,0,1]]],
+['tablero','Tablero',[['tablero','Tablero de objetivos'],['losetas','Las 16 losetas'],['rondas','Rondas y empates']]],
+['puntos','Puntos',[['puntos','Sumar mis puntos'],['bonificacion','Cartas de bonificación']]],
+['dudas','Dudas',[['dudas','Preguntas frecuentes'],['glosario','Glosario']]]];
+const ids=G.flatMap(g=>g[2].map(t=>t[0])),nm={},gr={};G.forEach(g=>g[2].forEach(t=>{nm[t[0]]=t[1];gr[t[0]]=g}));
+const lk=(t,c)=>`<a href="#${t[0]}" ${t[0]===c?'aria-current="page"':''} style="${t[2]?`--k:${t[2]};`:''}${t[3]?`--kt:${t[3]}`:''}">${t[1]}</a>`;
+const PS=[['esencial','Lo esencial'],['preparacion','Preparar la mesa'],['carta','Leer una carta'],['turno','Cómo es un turno'],['ejemplo','Ver un ejemplo']],PK='wingspan-guia-1';
+let seen=[];try{seen=JSON.parse(localStorage.getItem(PK))||[]}catch{}
+function path(){const k=PS.filter(p=>seen.includes(p[0])).length,nx=PS.find(p=>!seen.includes(p[0]));
+$('pp').innerHTML=k?`<b>Llevas ${k} de ${PS.length}.</b>`:'';
+$('path').innerHTML=PS.map((p,i)=>{const d=seen.includes(p[0]);return `<li><a class="${d?'ok':p===nx?'nx':''}" href="#${p[0]}"><i>${d?'✓':i+1}</i>${p[1]}</a></li>`}).join('')}
+const ND=[['Comida','Usa el bosque: <b>obtener comida</b>. Funciona aunque no tengas aves ahí.','comida'],['Cartas para jugar','Usa el humedal: <b>robar cartas</b>. Elige aves que puedas pagar pronto.','robar'],['Huevos','Usa la pradera: <b>poner huevos</b>. Los necesitas desde la segunda ave de cada fila, y necesitas al menos un ave para ponerlos.','huevos'],['Nada, ya puedo pagar un ave','Entonces <b>juega el ave</b>, sobre todo al inicio: mejora su fila para los siguientes turnos.','jugar'],['Puntos, queda poco','Compara: <b>poner huevos</b> da 1 punto por huevo que quepa en tus aves. Jugar un ave da sus puntos, menos los huevos que pagues.','huevos']];
+function need(i){$('need').innerHTML=ND.map((n,j)=>`<button id="nd${j}" data-j="${j}" aria-pressed="${i===j}">${n[0]}</button>`).join('');$('nr').innerHTML=`<p>${ND[i][1]}</p><a href="#${ND[i][2]}">Ver paso a paso: ${nm[ND[i][2]].toLowerCase()}</a>`}
+$('need').onclick=e=>{const b=e.target.closest('button');if(b){need(+b.dataset.j);$(b.id).focus({preventScroll:true})}};need(0);
+function show(){let c=location.hash.slice(1);if(!nm[c])c='inicio';const g=gr[c],T=g[2],i=T.findIndex(t=>t[0]===c);
+if(PS.some(p=>p[0]===c)&&!seen.includes(c)){seen.push(c);try{localStorage.setItem(PK,JSON.stringify(seen))}catch{}}
+ids.forEach(d=>$(d).hidden=d!==c);$('res').hidden=true;
+$('tabs').innerHTML=G.map(x=>`<a href="#${x[2][0][0]}" ${x===g?'aria-current="true"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x[0]]}</svg>${x[1]}</a>`).join('');
+const sub=T.filter(t=>t[4]),enSub=c==='poderes'||T[i][4];
+$('ch').hidden=T.length<2;$('ch').innerHTML=`<div class="chips">${T.filter(t=>!t[4]).map(t=>lk(t,c)).join('')}</div>${sub.length&&enSub?`<div class="chips s2">${sub.map(t=>lk(t,c)).join('')}</div>`:''}`;
+$('pn').hidden=T.length<2;$('pn').innerHTML=(i?`<a href="#${T[i-1][0]}">Anterior: ${T[i-1][1]}</a>`:'<a href="#inicio">Volver al inicio</a>')+(i<T.length-1?`<a href="#${T[i+1][0]}">Siguiente: ${T[i+1][1]}</a>`:'');
+path()}
+const go=()=>{$('q').value='';show();scrollTo(0,0)};
+addEventListener('hashchange',()=>{go();requestAnimationFrame(()=>scrollTo(0,0))});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.h||e.ctrlKey||e.metaKey||e.shiftKey)return;
+e.preventDefault();if(a.hash!==location.hash)history.pushState(null,'',a.hash);go();if(a.dataset.to)$(a.dataset.to).scrollIntoView()});
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const stop=new Set('de la el los las un una en a que y o para con se me mi por si es puedo como cuando hay'.split(' '));
 const ix=all('section .b, section .d, .ex li').filter(e=>e.querySelector('h3,summary')&&!e.matches('.sc')).map(e=>{const h=e.querySelector('h3,summary').textContent,p=[...e.querySelectorAll('p,li,td,small')].map(x=>x.textContent).join(' ');return{e,h,p,s:e.closest('section').id,H:norm(h),T:norm(h+' '+p)}});
 $('q').oninput=()=>{const v=norm($('q').value).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w&&!stop.has(w)).map(w=>w.length>4?w.replace(/(es|s)$/,''):w);
-if(!v.length)return show();menu(false);
+if(!v.length)return show();
 const r=ix.map((x,i)=>({x,i,k:v.every(w=>x.T.includes(w))?1+v.filter(w=>x.H.includes(w)).length*3+(x.s==='dudas'):0})).filter(o=>o.k).sort((a,b)=>b.k-a.k);
-ids.forEach(d=>$(d).hidden=true);$('pn').hidden=true;$('res').hidden=false;
-$('res').innerHTML=`<h2>${r.length?r.length+(r.length===1?' resultado':' resultados'):'Sin resultados'}</h2>`+(r.length?'':'<p>Prueba con una sola palabra, como «huevos», «dados» o «empate».</p>')+r.map(({x,i})=>`<a class="hit" data-h="${i}" href="#${x.s}"><small>${name(ids.indexOf(x.s))}</small><b>${x.h}</b><span>${x.p.length>170?x.p.slice(0,170).replace(/\s\S*$/,'')+'…':x.p}</span></a>`).join('');scrollTo(0,0)};
+ids.forEach(d=>$(d).hidden=true);$('pn').hidden=$('ch').hidden=true;$('res').hidden=false;
+$('res').innerHTML=`<h2>${r.length?r.length+(r.length===1?' resultado':' resultados'):'Sin resultados'}</h2>`+(r.length?'':'<p>Prueba con una sola palabra, como «huevos», «dados» o «empate».</p>')+r.map(({x,i})=>`<a class="hit" data-h="${i}" href="#${x.s}"><small>${gr[x.s][1]}: ${nm[x.s]}</small><b>${x.h}</b><span>${x.p.length>170?x.p.slice(0,170).replace(/\s\S*$/,'')+'…':x.p}</span></a>`).join('');scrollTo(0,0)};
 $('res').onclick=e=>{const a=e.target.closest('.hit');if(!a)return;e.preventDefault();const x=ix[a.dataset.h];
 history.replaceState(null,'','#'+x.s);go();if(x.e.tagName==='DETAILS')x.e.open=true;x.e.scrollIntoView()};
 const start=d=>{if(d?.n&&d?.v)st=d;mat();calc();use(0);show()};
